@@ -87,6 +87,7 @@ export type FlagType =
   | 'unlisted_course'
   | 'undergraduate_prerequisite'
   | 'summer_course'
+  | 'semester_underload'
 
 export interface Flag {
   flag_id: string

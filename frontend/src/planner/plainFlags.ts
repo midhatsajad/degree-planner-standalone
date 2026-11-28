@@ -24,6 +24,7 @@ const TITLES: Record<FlagType, string> = {
   unlisted_course: 'Ask your advisor',
   undergraduate_prerequisite: 'Check your background',
   summer_course: 'Summer course',
+  semester_underload: 'Semester needs a course',
 }
 
 const credits = (n: number): string => `${Math.round(n * 10) / 10} ${n === 1 ? 'credit' : 'credits'}`
@@ -85,6 +86,8 @@ const RULES: Rule[] = [
     `Add ${credits(Number(need) - Number(have))} of ${plainGroup(group)}.`],
   ['semester_overload', /^(.+) has ([\d.]+) credits, over the ([\d.]+)-credit limit/, ([term, have, limit]) =>
     `${term} has ${credits(Number(have))}, but the most allowed is ${limit}. Move a course to another semester.`],
+  ['semester_underload', /^(.+) has [\d.]+ credits; graduate students must register/, ([term]) =>
+    `Add a course worth credit to ${term}. Graduate students need at least 1 credit every fall and spring.`],
   ['double_count_exceeded', /share ([\d.]+) credits, over the ([\d.]+)-credit cap/, ([shared, cap]) =>
     `Only ${credits(Number(cap))} can count for both degrees, and you have ${Number(shared)}. Replace a shared course.`],
   ['ineligible_course', /^(\S+) is a 700-level course .* work planned through (.+?)\. Combined/, ([code, term]) =>

@@ -54,15 +54,15 @@ Until Plan format and API endpoints land, build against a hand-written sample pl
 | Name | Task | Priority | Due | Needs | Status |
 |---|---|---|---|---|---|
 | Trial-ready UI | Get the UI ready for the user trial: clear errors, loading state while the agent works, nothing that crashes on bad input | P0 | Nov 23 | Integration day | [x] |
-| Frontend trial notes | Watch the user trial (Nov 24), note every point where they got confused | P0 | Nov 24 | Trial-ready UI, User trial | [ ] |
-| UI feedback fixes | Turn the user's feedback into fixes for the UI and add them below | P0 | Nov 25 | Frontend trial notes | [ ] |
+| Frontend trial notes | Watch the user trial (Nov 24), note every point where they got confused | P0 | Nov 24 | Trial-ready UI, User trial | [x] |
+| UI feedback fixes | Turn the user's feedback into fixes for the UI and add them below | P0 | Nov 25 | Frontend trial notes | [x] |
 | Spot-check (Abdallah) | Spot-check five random courses/requirements from a teammate's slice against the Mines catalog (done-means for data) | P1 | Nov 25 | Bachelor's data or Graduate data | [x] |
 
 ### Week 4: Nov 30 - Dec 3 (finish)
 
 | Name | Task | Priority | Due | Needs | Status |
 |---|---|---|---|---|---|
-| Final UI fixes | Fix remaining UI problems from the user trial | P0 | Dec 1 | UI feedback fixes | [ ] |
+| Final UI fixes | Fix remaining UI problems from the user trial | P0 | Dec 1 | UI feedback fixes | [x] |
 | Frontend decisions | Draft DECISIONS.md entries for frontend choices (framework, flowchart library, download format). Team writes the judgments; Claude does not | P1 | Dec 1 | | [x] |
 | UI threat model | Threat-model input from the UI side: what the user can upload, what is displayed back (untrusted text from transcripts and agent replies, escaping) | P1 | Dec 2 | Threat model | [ ] |
 | Frontend write-up | Write my section of the README and prepare my part of the presentation and likely questions | P0 | Dec 2 | | [ ] |
@@ -125,3 +125,4 @@ Never cut Setup page, Planner page, Connect setup to backend: they are the core 
 - 2026-11-27: Integration day ticked (Abdallah's word; real runs on the live site show setup to a drawn plan for Computer Science General Track, Example 1's program).
 - 2026-11-27: Forms panel, from Abdallah's request (code, tests and a headless browser check show it): a Forms card in About this plan shows the forms the plan calls for (an x99 course: Independent Study Credit Form; a minor: Minor Declaration Form) with why and what to do, the other forms behind a click (undergraduate ones hidden for graduate students), and links to the Registrar's forms page where the data has one; needed forms are also in the PDF. Wording is written by hand from data/json/forms-policies.json and a test fails if a form is added, removed or relinked. The header no longer says 'Backend: connected'; it shows 'Can't reach the server' only when it cannot. 310 frontend tests.
 - 2026-11-27: Example 5 tried on the live site (made-up transfer credit; combined CS BS+MS project track with the Geophysics minor): a plan with no errors, 152 of 152 credits, built in 79 s; the chat moved it to the Thorson honors courses and added an independent study (CSCI599), one reply each, no errors after Apply (153 of 152). This is not the eval: Sammy's own inputs and judgment are still needed. Fixed from the run: downloading the flowchart made the board fade in again; an applied chat suggestion was later shown as missed; the minor credit note said 'about 9 extra credits'; Choices I made now says it dates from the first build. 311 frontend tests.
+- 2026-11-28: Frontend trial notes, UI feedback fixes and Final UI fixes ticked on the team's word: the trial (a team member as the user, on the team call) showed no errors, so there were no UI fixes to make. The team stopped feature work.

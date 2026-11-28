@@ -742,12 +742,10 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
     # KEEP IN SYNC: agent/chat_tools.py (semester_credit_limits, CREDIT_LIMIT_UNDERGRADUATE/GRADUATE)
     # copies these limits and this rule. If you change them, change it there too.
     for index, semester in enumerate(semesters):
-        if student.degree_level in _GRADUATE_LEVELS or (
+        is_graduate_semester = student.degree_level in _GRADUATE_LEVELS or (
             combined_boundary_semester is not None and index > combined_boundary_semester
-        ):
-            limit = _SEMESTER_CREDIT_LIMIT_GRADUATE
-        else:
-            limit = _SEMESTER_CREDIT_LIMIT_UNDERGRAD
+        )
+        limit = _SEMESTER_CREDIT_LIMIT_GRADUATE if is_graduate_semester else _SEMESTER_CREDIT_LIMIT_UNDERGRAD
         if semester.total_credits > limit:
             add_flag(
                 "semester_overload",
@@ -756,6 +754,23 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
                 f"{semester.label} has {semester.total_credits:g} credits, over the {limit:g}-credit "
                 f"limit for {'a graduate' if limit == _SEMESTER_CREDIT_LIMIT_GRADUATE else 'an undergraduate'} "
                 "semester.",
+                False,
+            )
+        # No fall or spring graduate semester without a credit-bearing course (BUG-057): the
+        # 2026-2027 Graduate Catalog (p. 8) requires at least 1 credit every fall and spring, or
+        # the degree program is terminated unless the student files a Leave of Absence. Summers
+        # aren't covered by this rule.
+        if (
+            is_graduate_semester
+            and semester.label.startswith(("Fall", "Spring"))
+            and semester.total_credits < 1
+        ):
+            add_flag(
+                "semester_underload",
+                "error",
+                None,
+                f"{semester.label} has {semester.total_credits:g} credits; graduate students must "
+                "register for at least 1 credit every fall and spring.",
                 False,
             )
 

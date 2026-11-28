@@ -86,6 +86,9 @@ FlagType = Literal[
     "undergraduate_prerequisite",
     # a summer course (a field session) planned in a fall or spring term
     "summer_course",
+    # a fall or spring graduate semester with under 1 credit (BUG-057): the Graduate Catalog
+    # requires at least 1 credit every fall and spring, or the degree program is terminated
+    "semester_underload",
 ]
 FlagSeverity = Literal["error", "warning"]
 

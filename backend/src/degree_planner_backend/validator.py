@@ -15,7 +15,7 @@ from functools import cache
 from pathlib import Path
 
 from degree_planner_backend.lookups import NotFoundError, get_course, get_program, program_years
-from degree_planner_backend.models import Program, Requirement, RequirementGroup
+from degree_planner_backend.models import DoubleCount, Program, Requirement, RequirementGroup
 from degree_planner_backend.plan_models import (
     CountsToward,
     Edge,
@@ -501,6 +501,10 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
     # copies this rule to show the chatbot each semester's limit and room. If you change how this
     # boundary is found, change it there too (test_chat_limits_match_the_validator checks it).
     combined_boundary_semester: int | None = None
+    # BUG-060: double_counts_with checks are collected here and settled only after every program
+    # below has had its groups fully assigned, so a pair's actual overlap (via counts, below) is
+    # complete by the time each pair is checked.
+    pending_double_counts: list[tuple[Program, DoubleCount]] = []
     for program in loaded:
         if not (has_degree and program.degree_level in _ADD_ON_LEVELS):
             total_credits_required += program.total_credits_required
@@ -559,24 +563,14 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
         for req_program in requirement_programs:
             program_rank += 1
             for double_count in req_program.double_counts_with:
-                shared_used = sum(
-                    code_credits.get(code, 0.0) for code in double_count.shared_courses if code in plan_codes
-                )
-                if shared_used > double_count.shared_credit_limit:
-                    add_flag(
-                        "double_count_exceeded",
-                        "error",
-                        None,
-                        f"{req_program.name} and {double_count.program_id} share {shared_used} credits, "
-                        f"over the {double_count.shared_credit_limit}-credit cap.",
-                        False,
-                    )
+                pending_double_counts.append((req_program, double_count))
 
             # A course counts toward at most one group of this program (BUG-025): "all" groups and
             # "requirement" groups (BUG-038) claim their courses first, then choose_credits groups
             # with an explicit list, in the order they're declared, then choose_credits groups with
-            # no list (free electives) take whatever is left. Cross-program double counting is
-            # unaffected; that's double_counts_with's job, above.
+            # no list (free electives) take whatever is left. Cross-program double counting within
+            # a single program's own groups is unaffected; that's double_counts_with's job, settled
+            # once every program's groups are assigned (BUG-060, below).
             available = set(plan_codes)
             all_groups = [g for g in req_program.requirement_groups if g.kind == "all"]
             requirement_groups_kind = [g for g in req_program.requirement_groups if g.kind == "requirement"]
@@ -735,6 +729,32 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
                 for code in claimed:
                     record(code, req_program, group)
                 available -= claimed
+
+    # Cross-program double counting (BUG-060): every program above has now had its groups fully
+    # assigned, so counts (above) says exactly which groups of which programs each planned course
+    # actually fills. shared_courses alone used to undercount real overlap - any other course that
+    # happened to satisfy an elective group in both of a combined program's components double
+    # counted with no cap at all, since it was never in the two explicitly-named courses. The cap
+    # now applies to the explicitly-named courses (as before, even if a plan doesn't actually use
+    # them to meet a group, e.g. test coverage with an empty requirement_groups) plus any other
+    # course the plan genuinely counted toward both programs' groups.
+    for req_program, double_count in pending_double_counts:
+        shared_codes = set(double_count.shared_courses) | {
+            code
+            for code in plan_codes
+            if any(entry.program_id == req_program.program_id for entry in counts.get(code, []))
+            and any(entry.program_id == double_count.program_id for entry in counts.get(code, []))
+        }
+        shared_used = sum(code_credits.get(code, 0.0) for code in shared_codes if code in plan_codes)
+        if shared_used > double_count.shared_credit_limit:
+            add_flag(
+                "double_count_exceeded",
+                "error",
+                None,
+                f"{req_program.name} and {double_count.program_id} share {shared_used} credits, "
+                f"over the {double_count.shared_credit_limit}-credit cap.",
+                False,
+            )
 
     # No semester over the Mines per-term credit limit (BUG-026a): graduate throughout for a
     # master's/PhD student, graduate only after the bachelor's part is done for a combined student,

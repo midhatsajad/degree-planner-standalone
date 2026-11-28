@@ -1882,3 +1882,110 @@ BUG-057  A graduate fall or spring semester with no credit-bearing course
              agent/planner.md's "check_plan does not flag this yet" line
              can come out now (flag to Samantha, her file, not changed
              here)
+
+BUG-058  An open (no courses list) choose_credits group can fill with any
+         unrelated course, leaving the course that actually belongs there
+         unlabeled
+  Status:    Open
+  Owner:     Midhat Sajad (validator, data format: choose_credits groups
+             with no courses list)
+  Where:     backend/src/degree_planner_backend/validator.py, the
+             choose_credits "whatever's left" assignment (BUG-025's
+             order: all/requirement groups first, then choose_credits
+             groups with an explicit list, then open ones take whatever
+             is left via sorted(available)); data/json/minors.json, e.g.
+             geophysics-geophysical-engineering-minor's approved-elective
+             group (choose_credits, credits_required: 3, no courses list)
+  Found:     2026-11-28 by Midhat with Claude, investigating a list of
+             items Abdallah raised in the group chat
+  Steps:     plan geophysics-geophysical-engineering-minor's 5 core
+             courses plus EBGN201 (an Economics course) and GPGN310 (a
+             real geophysics elective), then call check_plan
+  Actual:    EBGN201 fills the open approved-elective group, because it
+             sorts before GPGN310 among the plan's unclaimed courses, and
+             GPGN310 gets no counts_toward entry at all; it would show as
+             an unlabeled "Extra" course on the planner page, while the
+             unrelated Economics course is labeled as satisfying the
+             minor's advisor-approved elective
+  Expected:  the approved-elective slot should prefer a course that
+             actually matches the minor's subject restriction (GPGN,
+             geology, math or CS, per the catalog's free text), or at
+             least not prefer an off-topic course over an on-topic one
+             that is also in the plan
+  Fix idea:  the data format has no way to express a subject-prefix
+             restriction on an open choose_credits group, so this cannot
+             be fixed in validator.py alone without a data-format change
+             (for example, an optional allowed_prefixes list the group
+             could carry, that record() prefers before falling back to
+             "whatever's left"). This is the same by-design limitation
+             DECISIONS.md and data/CONFLICT-LOG.md already accepted for
+             open electives in other minors and ASIs, but the mislabeling
+             here is sharper than "unenforced": the wrong course visibly
+             wins the slot and the right one is hidden as Extra. Needs a
+             team decision on whether the format change is worth it,
+             since it would touch every minor/ASI with an open elective
+             group, not just Geophysics
+
+BUG-059  No backend-side size limit on an uploaded transcript file
+  Status:    Fixed
+  Owner:     Midhat Sajad (backend: main.py)
+  Where:     backend/src/degree_planner_backend/main.py,
+             /transcripts/parse and /transcripts/read
+  Found:     2026-11-28 by Midhat with Claude, investigating a list of
+             items Abdallah raised in the group chat
+  Steps:     read main.py's parse_transcript and read_transcript_file;
+             both call file.file.read() with no size check at all
+  Actual:    only the frontend checks 5 MB before sending
+             (frontend/src/setup/transcript.ts, MAX_FILE_BYTES); a
+             request straight to the API bypasses it completely
+  Expected:  the API itself rejects a file over 5 MB
+  Fix idea:  check len(contents) against the same 5 MB limit in both
+             endpoints and return 413 if it is over
+  Fixed in:  main.py: MAX_TRANSCRIPT_BYTES = 5 * 1024 * 1024, checked
+             right after file.file.read() in both endpoints, 413 with
+             the same "over 5 MB" message the frontend uses. 2 new tests
+             (test_api_transcripts.py, test_transfer_credit.py)
+
+BUG-060  A combined program's two components can double-count any course
+         that happens to satisfy an elective group in both, not just the
+         courses double_counts_with names
+  Status:    Fixed
+  Owner:     Midhat Sajad (validator)
+  Where:     backend/src/degree_planner_backend/validator.py, the
+             double_counts_with check (previously inline in the per-
+             program loop, now settled after it)
+  Found:     2026-11-28 by Midhat with Claude, investigating a list of
+             items Abdallah raised in the group chat
+  Steps:     plan cs-bs-ms-combined with CSCI562 (3 credits, not one of
+             cs-ms-non-thesis-project-track's shared_courses, CSCI561 and
+             CSCI564); call check_plan
+  Actual:    CSCI562 counted toward both cs-bs-general-track's Computer
+             Science Electives and cs-ms-non-thesis-project-track's
+             Electives (confirmed via counts_toward), but no
+             double_count_exceeded flag, because the old check only
+             summed the two explicitly named courses, never anything a
+             plan actually double-counted on its own. Adding CSCI561 and
+             CSCI564 on top (9 credits of real overlap, over the 6-credit
+             cap) still raised nothing before this fix
+  Expected:  a double_count_exceeded flag once the plan's actual overlap
+             between a combined program's two components (named courses
+             or not) exceeds shared_credit_limit
+  Fix idea:  move the check to run after every program's requirement
+             groups are assigned, so counts (already built for
+             Plan.counts_toward) says exactly which groups of which
+             programs each course fills; sum credits for courses the
+             plan recorded toward both req_program's and the partner
+             program's groups, union'd with the explicitly named
+             shared_courses (kept so a declared pair is still capped
+             even if a program has no groups to record it against, e.g.
+             existing test coverage)
+  Fixed in:  validator.py: double_counts_with entries are collected into
+             pending_double_counts during the per-program loop instead of
+             checked inline, then settled once the whole loop (every
+             program's group assignment) is done, using counts to find
+             genuine overlap plus double_count.shared_courses. 1 new test
+             (test_check_plan_flags_double_count_beyond_the_named_shared_
+             courses in test_validator.py); 1201 backend tests passing.
+             Confirmed against the real data: CSCI561+CSCI562+CSCI564
+             under cs-bs-ms-combined now flags "share 9.0 credits, over
+             the 6.0-credit cap", where before it flagged nothing

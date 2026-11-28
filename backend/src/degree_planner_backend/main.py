@@ -33,6 +33,10 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Degree Planner API")
 
+# BUG-059: the frontend's own 5 MB check (frontend/src/setup/transcript.ts, MAX_FILE_BYTES) is
+# client-side only; a request straight to the API had no limit at all. Same size, enforced here too.
+MAX_TRANSCRIPT_BYTES = 5 * 1024 * 1024
+
 
 @app.exception_handler(RequestValidationError)
 async def _on_request_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
@@ -120,6 +124,8 @@ def parse_transcript(file: UploadFile = File(...)) -> list[CompletedCourse]:
     """Turn an uploaded transcript (CSV or PDF) into completed courses the student can review."""
     suffix = Path(file.filename or "").suffix.lower()
     contents = file.file.read()
+    if len(contents) > MAX_TRANSCRIPT_BYTES:
+        raise HTTPException(status_code=413, detail="That file is over 5 MB. A transcript should be much smaller.")
 
     try:
         if suffix == ".csv":
@@ -145,6 +151,8 @@ def read_transcript_file(
     student corrects it. The file is read from a temporary file and not kept."""
     suffix = Path(file.filename or "").suffix.lower()
     contents = file.file.read()
+    if len(contents) > MAX_TRANSCRIPT_BYTES:
+        raise HTTPException(status_code=413, detail="That file is over 5 MB. A transcript should be much smaller.")
 
     def credits_of(code: str) -> float | None:
         try:

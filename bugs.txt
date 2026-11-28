@@ -1813,7 +1813,7 @@ BUG-055  Equivalent courses the catalog states and ones the team only
 
 BUG-056  courses.REVIEW.md's free-text prerequisite list shows the previous
          course's prerequisite text, not the course's own
-  Status:    Open
+  Status:    Fixed
   Owner:     Abdallah Salhi (course data converter: data/tools/
              build_courses_json.py)
   Where:     data/tools/build_courses_json.py, build(), lines 313-314;
@@ -1989,3 +1989,28 @@ BUG-060  A combined program's two components can double-count any course
              Confirmed against the real data: CSCI561+CSCI562+CSCI564
              under cs-bs-ms-combined now flags "share 9.0 credits, over
              the 6.0-credit cap", where before it flagged nothing
+
+BUG-061  A valid combined plan is flagged for double counting, because free
+         electives claim the master's courses first
+  Status:    Open
+  Owner:     Midhat Sajad (validator)
+  Where:     backend/src/degree_planner_backend/validator.py, the
+             choose_credits assignment (open groups take sorted(available))
+             and the double_counts_with check changed in BUG-060
+  Found:     2026-11-28 by Abdallah with Claude, testing BUG-060's fix
+  Steps:     check_plan for cs-bs-ms-combined with one semester holding
+             CSCI561, CSCI564, CSCI562, CSCI565, CSCI568, CSCI572, CSCI575,
+             CSCI576, CSCI700 (the M.S.), CSCI403, CSCI404, CSCI410, CSCI413,
+             CSCI421, CSCI422 (B.S. CS electives) and MATH310, MATH324,
+             MATH431, MATH454, MATH455, PHGN300, PHGN311 (undergraduate
+             courses, enough for the 18 free elective credits)
+  Actual:    double_count_exceeded error: "share 18.0 credits, over the
+             6.0-credit cap". The free-electives group claims CSCI561-576
+             (they sort before MATH and PHGN), so they count toward both
+             programs although unshared courses could fill it
+  Expected:  no flag: the free electives can be filled by courses the M.S.
+             does not use, leaving no real overlap beyond the limit
+  Fix idea:  when filling a combined program's elective groups, take courses
+             the partner program does not use first, and share only as many
+             as needed, up to shared_credit_limit
+

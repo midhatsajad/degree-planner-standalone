@@ -171,6 +171,7 @@ describe('plain alerts', () => {
     ['requirement_unmet', 'BS in X: Linear Algebra: MATH332 or MATH342 needs (MATH332 or MATH342).', 'Add MATH332 or MATH342 to your plan. Needed for: Linear Algebra: MATH332 or MATH342.'],
     ['semester_overload', 'Fall 2027 has 20 credits, over the 18-credit limit for an undergraduate semester.', 'Fall 2027 has 20 credits, but the most allowed is 18. Move a course to another semester.'],
     ['summer_course', 'CSCI370 is taken in summer, but is planned in Fall 2028. Move it to a summer semester.', 'CSCI370 is usually a summer course. Move it to a summer, or ask your advisor.'],
+    ['semester_underload', 'Spring 2027 has 0 credits; graduate students must register for at least 1 credit every fall and spring.', 'Add a course worth credit to Spring 2027. Graduate students need at least 1 credit every fall and spring.'],
     ['assumed_equivalent', 'GEOL310 stands in for MNGN310 here, but the catalog never states they are equivalent.', "We counted GEOL310 in place of MNGN310. Ask your advisor if that's OK."],
   ])('says what to do for %s', (type, message, expected) => {
     expect(say(type, message).text).toBe(expected)

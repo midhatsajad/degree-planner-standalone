@@ -1846,7 +1846,7 @@ BUG-056  courses.REVIEW.md's free-text prerequisite list shows the previous
 
 BUG-057  A graduate fall or spring semester with no credit-bearing course
          is not flagged
-  Status:    Open
+  Status:    Fixed
   Owner:     Midhat Sajad (validator)
   Where:     backend/src/degree_planner_backend/validator.py, the
              per-semester checks (next to the semester_overload loop)
@@ -1871,4 +1871,14 @@ BUG-057  A graduate fall or spring semester with no credit-bearing course
              a new flag type, the frontend (Abdallah) needs a title for it,
              and agent/planner.md's "check_plan does not flag this yet"
              line (Samantha) can then go
-  Fixed in:
+  Fixed in:  validator.py's semester-credit-limit loop now also raises
+             semester_underload (error) for a Fall/Spring semester where
+             is_graduate_semester is true (same condition semester_overload
+             already used) and total_credits < 1; Summer is excluded. New
+             FlagType entry; docs/plan-format.md's FlagType list updated.
+             7 new tests in test_validator_semester_underload.py; 1198
+             backend tests passing. Still to do: the frontend needs a
+             title for semester_underload (flag to Abdallah), and
+             agent/planner.md's "check_plan does not flag this yet" line
+             can come out now (flag to Samantha, her file, not changed
+             here)

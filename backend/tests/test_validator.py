@@ -189,6 +189,120 @@ def test_check_plan_flags_double_count_over_the_cap(tmp_path: Path) -> None:
     assert "2" in double_counts[0].message
 
 
+def test_check_plan_flags_double_count_beyond_the_named_shared_courses(tmp_path: Path) -> None:
+    # BUG-060: a combined program's two components can double-count any course that happens to
+    # satisfy an elective group in both, not just the courses double_counts_with names explicitly.
+    (tmp_path / "shared.json").write_text(
+        json.dumps(
+            {
+                "courses": [
+                    {
+                        "code": "ELEC100",
+                        "subject": "ELEC",
+                        "number": "100",
+                        "title": "An Elective",
+                        "credits": 3.0,
+                        "description": "",
+                        "prerequisites": None,
+                        "catalog_year": "2099-2000",
+                    }
+                ],
+                "programs": [
+                    {
+                        "program_id": "prog-a",
+                        "name": "Program A",
+                        "degree_level": "bachelor",
+                        "catalog_year": "2099-2000",
+                        "total_credits_required": 1,
+                        "requirement_groups": [
+                            {
+                                "group_id": "electives-a",
+                                "label": "Electives",
+                                "kind": "choose_credits",
+                                "credits_required": 3,
+                                "courses": ["ELEC100"],
+                            }
+                        ],
+                    },
+                    {
+                        "program_id": "prog-b",
+                        "name": "Program B",
+                        "degree_level": "master",
+                        "catalog_year": "2099-2000",
+                        "total_credits_required": 1,
+                        "requirement_groups": [
+                            {
+                                "group_id": "electives-b",
+                                "label": "Electives",
+                                "kind": "choose_credits",
+                                "credits_required": 3,
+                                "courses": ["ELEC100"],
+                            }
+                        ],
+                        # Only MNGN-style explicitly named courses used to be capped; ELEC100 here
+                        # is never named, only genuinely double-counted through both groups.
+                        "double_counts_with": [
+                            {"program_id": "prog-a", "shared_courses": [], "shared_credit_limit": 2}
+                        ],
+                    },
+                    {
+                        "program_id": "prog-combined",
+                        "name": "Program A+B Combined",
+                        "degree_level": "combined",
+                        "catalog_year": "2099-2000",
+                        "total_credits_required": 1,
+                        "requirement_groups": [],
+                        "combines": ["prog-a", "prog-b"],
+                    },
+                ],
+            }
+        )
+    )
+    connection = sqlite3.connect(":memory:")
+    refresh_database(tmp_path, connection)
+
+    plan = Plan.model_validate(
+        {
+            "student": {
+                "degree_level": "combined",
+                "programs": ["prog-combined"],
+                "catalog_year": "2099-2000",
+                "completed_courses": [],
+            },
+            "semesters": [
+                {
+                    "semester_id": "sem-1",
+                    "label": "Term 1",
+                    "courses": [
+                        {
+                            "course_id": "sem-1-elec100",
+                            "code": "ELEC100",
+                            "title": "An Elective",
+                            "credits": 3.0,
+                            "status": "planned",
+                        }
+                    ],
+                    "total_credits": 0.0,
+                }
+            ],
+            "flags": [],
+            "summary": {"total_credits": 0.0, "total_credits_required": 0.0, "requirements_met": False},
+        }
+    )
+
+    result = check_plan(connection, plan)
+
+    # ELEC100 really does count toward both programs' electives group: that genuine overlap is
+    # what double_counts_with's cap is meant to catch, named courses or not.
+    counts_toward = result.counts_toward.get("sem-1-elec100", [])
+    assert {entry.program_id for entry in counts_toward} == {"prog-a", "prog-b"}
+
+    double_counts = [flag for flag in result.flags if flag.type == "double_count_exceeded"]
+    assert len(double_counts) == 1
+    assert "3.0 credits" in double_counts[0].message
+    assert "2" in double_counts[0].message
+
+
 def test_check_plan_does_not_let_free_electives_recount_a_fixed_group_s_courses(tmp_path: Path) -> None:
     # BUG-025: a course already used to satisfy an "all" group must not also count toward a
     # choose_credits group (e.g. free electives) in the same program.

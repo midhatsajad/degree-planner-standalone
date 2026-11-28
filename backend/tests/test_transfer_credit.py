@@ -210,6 +210,15 @@ def test_read_endpoint_reads_our_csv_and_rejects_other_files() -> None:
     assert bad.status_code == 400
 
 
+def test_read_endpoint_rejects_a_file_over_5mb() -> None:
+    # BUG-059: the 5 MB check was frontend-only; the API itself had no limit.
+    client = TestClient(app)
+    oversized = b"x" * (5 * 1024 * 1024 + 1)
+    response = client.post("/transcripts/read", files={"file": ("t.csv", oversized, "text/csv")})
+    assert response.status_code == 413
+    assert "5 MB" in response.json()["detail"]
+
+
 def test_the_reading_lists_the_schools_the_student_can_pick() -> None:
     schools = read_transcript(["Transcript"]).known_schools
     assert schools[0] == MINES and len(schools) == 36  # Mines, 15 CCCS colleges, 20 other Colorado schools

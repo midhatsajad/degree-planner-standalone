@@ -34,6 +34,19 @@ def test_parse_transcript_endpoint_rejects_malformed_csv() -> None:
     assert response.status_code == 400
 
 
+def test_parse_transcript_endpoint_rejects_a_file_over_5mb() -> None:
+    # BUG-059: the 5 MB check was frontend-only; the API itself had no limit.
+    oversized = b"x" * (5 * 1024 * 1024 + 1)
+
+    response = client.post(
+        "/transcripts/parse",
+        files={"file": ("transcript.csv", oversized, "text/csv")},
+    )
+
+    assert response.status_code == 413
+    assert "5 MB" in response.json()["detail"]
+
+
 def test_parse_transcript_endpoint_rejects_unknown_extension() -> None:
     response = client.post(
         "/transcripts/parse",

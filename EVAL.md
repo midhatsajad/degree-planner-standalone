@@ -68,8 +68,20 @@ Average per message (15 runs): 46,831 chatbot tokens in, 995 out. The runs are s
 
 ## Cost
 
-- One task: <cost>
-- At 10,000 requests a day: <cost, with the arithmetic>
+From the token counts in Results, at the Claude API prices for Claude Sonnet 5.5 (the planner's and the chatbot's model, `planner.md` and `chat.md`) on [Anthropic's pricing page](https://platform.claude.com/docs/en/about-claude/pricing), read 2026-11-30: $2 per million input tokens and $10 per million output tokens. The checker (Claude Opus 5.5) runs only in the eval, never for a student, so it is not counted.
+
+Every input token is priced at the base input rate, because the runs record input as one number. Cache reads cost $0.10 per million on Sonnet 5.5 and cache writes $2.50 (5-minute) or $4 (1-hour), so the real cost depends on that mix; with most of an agent's input being cache reads, it is likely lower than shown.
+
+| | Planner (one task: a plan built and checked) | Chatbot (one student message) |
+|---|---|---|
+| Tokens, 15 runs | 4,024,919 in / 150,933 out | 702,464 in / 14,929 out |
+| Input cost, 15 runs | 4,024,919 × $2 / 1,000,000 = $8.0498 | 702,464 × $2 / 1,000,000 = $1.4049 |
+| Output cost, 15 runs | 150,933 × $10 / 1,000,000 = $1.5093 | 14,929 × $10 / 1,000,000 = $0.1493 |
+| Total, 15 runs | $9.5592 | $1.5542 |
+| **One request** | $9.5592 / 15 = **$0.6373** | $1.5542 / 15 = **$0.1036** |
+| **At 10,000 requests a day** | 10,000 × $0.6373 = **$6,372.78 a day** | 10,000 × $0.1036 = **$1,036.15 a day** |
+
+(The daily figures use the unrounded cost per request: $0.637278 and $0.103615.)
 
 ## Threat model
 

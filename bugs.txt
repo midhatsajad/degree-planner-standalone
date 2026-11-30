@@ -1989,3 +1989,37 @@ BUG-060  A combined program's two components can double-count any course
              Confirmed against the real data: CSCI561+CSCI562+CSCI564
              under cs-bs-ms-combined now flags "share 9.0 credits, over
              the 6.0-credit cap", where before it flagged nothing
+
+BUG-061  MNGN525 has no prerequisites in the data, so plans can schedule
+         it without MATH455
+  Status:    Fixed
+  Owner:     Midhat Sajad (graduate data: course entries); fixed by
+             Samantha Clapp while running the eval
+  Where:     data/Academic Catalog/mines-courses.csv and
+             mines-graduate-courses.csv (MNGN525 rows); data/json/courses.json
+  Found:     2026-11-29 by the eval (Example 3 run 3, results folder
+             backend/eval/results/2026-11-29T13-37-56): the checker blocked
+             a plan with MNGN525 in Fall 2030 and no MATH455, citing
+             data/Graduate Programs/Mining Engineering/Mining Engineering.pdf
+             p. 8; checked by Samantha with Claude
+  Steps:     look at MNGN525 in data/json/courses.json, or plan
+             mining-bs-ms-combined with MNGN525 and no MATH455, then call
+             check_plan
+  Actual:    prerequisites is null, so check_plan raises nothing. Both CSV
+             rows have an empty prerequisites column; the text is only in
+             the description ("Prerequi site: MNGN321, EGGN320, or
+             equivalent courses, MATH455."), where the scrape split the
+             word. MNGN525 is the only row in either CSV with an empty
+             prerequisites column and a split "Prerequi site" in the
+             description
+  Expected:  (MNGN321 or EGGN320 or an equivalent) and MATH455
+  Fixed in:  2026-11-29, branch agent/eval-metrics-2026-11-28 (Samantha).
+             Filled the prerequisites column of both MNGN525 rows with
+             "(MNGN321 or EGGN320 or equivalent courses) and MATH455" (the
+             catalog's wording parses as MNGN321 and (EGGN320 or
+             equivalent) and MATH455, which is not the meaning) and rebuilt
+             courses.json; only MNGN525 changed. EGGN320 is a retired code
+             (now listed in courses.REVIEW.md, 75 -> 76); the OR is met by
+             MNGN321 or the equivalent-course exception. Covered by
+             test_bug_061_mngn525_needs_math455 in
+             data/tools/test_course_data_fixes.py

@@ -31652,7 +31652,32 @@
    "title": "Introduction to Numerical Techniques in Rock Mechanics",
    "credits": 3.0,
    "description": "(I) Principles of stress and infinitesimal strain analysis are summarized, linear constitutive laws and energy methods are reviewed. Continuous and laminated models of stratified rock masses are introduced. The general concepts of the boundary element and finite element methods are discussed. Emphasis is placed on the boundary element approach with displacement discontinui ties, because of its relevance to the modeling of the extraction of tabular mineral bodies and to the mobilization of faults, joints, etc. Several practical problems, selected from rock mechanics and subsidence engineering practices, are treated to demonstrate applications of the techniques. Prerequi site: MNGN321, EGGN320, or equivalent courses, MATH455. 3 hours lecture; 3 semester hours. Offered in even years.",
-   "prerequisites": null,
+   "prerequisites": {
+    "type": "AND",
+    "of": [
+     {
+      "type": "OR",
+      "of": [
+       {
+        "type": "course",
+        "code": "MNGN321"
+       },
+       {
+        "type": "course",
+        "code": "EGGN320"
+       },
+       {
+        "type": "exception",
+        "label": "equivalent course"
+       }
+      ]
+     },
+     {
+      "type": "course",
+      "code": "MATH455"
+     }
+    ]
+   },
    "corequisites": null,
    "catalog_year": "2026-2027",
    "source": {

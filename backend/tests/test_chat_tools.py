@@ -590,7 +590,9 @@ def test_tool_descriptions_mention_course_credits() -> None:
 # combined plan, the semesters after the last one holding a bachelor's-part course are graduate,
 # with a limit of 15. These tests use their own catalog: a bachelor's part tb (TEST101, TEST102),
 # a master's part tm (TEST501), the combined program tbm, TEST103 (equivalent to TEST102) and
-# TEST516 (16 credits: over a graduate semester's 15, under an undergraduate one's 18).
+# TEST516 (16 credits: over a graduate semester's 15, under an undergraduate one's 18). tb also has
+# a 3-credit elective group listing TEST104 and TEST517 (a 16-credit graduate course): with TEST104
+# planned, TEST517 counts toward nothing and does not keep the bachelor's part open (BUG-062).
 
 COMBINED_LABELS = ["Fall 2026", "Spring 2027", "Fall 2027"]
 
@@ -605,11 +607,15 @@ def combined_db(tmp_path: Path) -> Path:
         make_course("TEST103", equivalent_with=["TEST102"]),
         make_course("TEST501"),
         make_course("TEST516", credits=16.0),
+        make_course("TEST104"),
+        make_course("TEST517", credits=16.0),
     ]
     programs = [
         {"program_id": "tb", "name": "Test BS", "degree_level": "bachelor", "catalog_year": YEAR,
          "total_credits_required": 6,
-         "requirement_groups": [{"group_id": "core", "label": "Core", "kind": "all", "courses": ["TEST101", "TEST102"]}]},
+         "requirement_groups": [{"group_id": "core", "label": "Core", "kind": "all", "courses": ["TEST101", "TEST102"]},
+                                {"group_id": "electives", "label": "Electives", "kind": "choose_credits",
+                                 "credits_required": 3, "courses": ["TEST104", "TEST517"]}]},
         {"program_id": "tm", "name": "Test MS", "degree_level": "master", "catalog_year": YEAR,
          "total_credits_required": 3,
          "requirement_groups": [{"group_id": "core", "label": "Core", "kind": "all", "courses": ["TEST501"]}]},
@@ -670,6 +676,13 @@ def test_an_equivalent_already_completed_does_not_hold_the_boundary(combined_db:
     assert limits(session.call("get_current_plan", {})) == [18, 15, 15]
 
 
+def test_a_listed_course_the_bachelors_part_does_not_count_does_not_hold_the_boundary(
+    combined_db: Path, state_path: Path,
+) -> None:
+    session = combined_session(combined_db, state_path, [["TEST101", "TEST104"], ["TEST102"], ["TEST517"]])
+    assert limits(session.call("get_current_plan", {})) == [18, 18, 15]
+
+
 @pytest.mark.parametrize(
     ("board", "degree_level", "programs", "completed", "over"),
     [
@@ -683,6 +696,9 @@ def test_an_equivalent_already_completed_does_not_hold_the_boundary(combined_db:
         ([["TEST516"], [], []], "master", ["tm"], [], ["Fall 2026"]),
         # An equivalent completed moves the boundary earlier.
         ([["TEST101"], ["TEST516"], ["TEST102"]], "combined", ["tbm"], ["TEST103"], ["Spring 2027"]),
+        # A listed graduate course the bachelor's part does not need counts toward nothing, so it
+        # does not hold the boundary: Fall 2027 is graduate and its 16 credits are over (BUG-062).
+        ([["TEST101", "TEST104"], ["TEST102"], ["TEST517"]], "combined", ["tbm"], [], ["Fall 2027"]),
     ],
 )
 def test_chat_limits_match_the_validator(

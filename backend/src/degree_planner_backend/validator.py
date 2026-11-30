@@ -45,6 +45,16 @@ def _course_number(code: str) -> int | None:
     return int(match.group()) if match else None
 
 
+def _combined_fill_tier(code: str, plan_codes: set[str], stand_in: dict[str, str], declared_shared: set[str]) -> int:
+    """Fill order for a combined program's bachelor's part: 0 undergraduate (below 500, including
+    placeholders such as FREE1XX), 1 a graduate course the master's declares as shared, 2 any other
+    graduate course. A listed code the plan holds only through an equivalent is ranked by that equivalent."""
+    actual = code if code in plan_codes else stand_in.get(code, code)
+    if (_course_number(actual) or 0) < 500:
+        return 0
+    return 1 if actual in declared_shared else 2
+
+
 def _resolve(requirement: Requirement | None, satisfied_codes: set[str]) -> bool:
     if requirement is None:
         return True
@@ -496,15 +506,21 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
     total_credits_required = 0.0
     # The first semester after a combined program's bachelor's part is done (BUG-026a: that's also
     # when the per-semester credit limit switches from undergraduate to graduate), or None if the
-    # student isn't in a combined program or hasn't planned any of the bachelor's required courses.
+    # student isn't in a combined program or no planned course counts toward its bachelor's part.
+    # Set after every group is assigned (pending_combined, below): the last semester holding a
+    # course that counts toward the bachelor's part (BUG-062).
     # KEEP IN SYNC: agent/chat_tools.py (_combined_boundary_semester, semester_credit_limits)
-    # copies this rule to show the chatbot each semester's limit and room. If you change how this
-    # boundary is found, change it there too (test_chat_limits_match_the_validator checks it).
+    # reads this boundary from counts_toward to show the chatbot each semester's limit and room.
+    # If you change how counts_toward or this boundary is found, check it there too
+    # (test_chat_limits_match_the_validator checks it).
     combined_boundary_semester: int | None = None
     # BUG-060: double_counts_with checks are collected here and settled only after every program
     # below has had its groups fully assigned, so a pair's actual overlap (via counts, below) is
     # complete by the time each pair is checked.
     pending_double_counts: list[tuple[Program, DoubleCount]] = []
+    # Combined programs' (bachelor's part, non-thesis graduate part or None), settled once counts is
+    # complete, like the double counts.
+    pending_combined: list[tuple[Program, Program | None]] = []
     for program in loaded:
         if not (has_degree and program.degree_level in _ADD_ON_LEVELS):
             total_credits_required += program.total_credits_required
@@ -524,41 +540,16 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
             # A combined-program student is still an undergraduate until the bachelor's part is
             # done, and may take 700-level credits before then only in a thesis-based master's/PhD
             # (BUG-044). thesis_based is None (unknown) for most programs on purpose, so this only
-            # fires where the data says the master's/PhD part is known non-thesis.
+            # fires where the data says the master's/PhD part is known non-thesis. Settled after
+            # every group is assigned (below), because the bachelor's part ends with the last
+            # course that actually counts toward it, not the last course its lists name.
             bachelor_part = next((p for p in requirement_programs if p.degree_level == "bachelor"), None)
             grad_part = next(
                 (p for p in requirement_programs if p.degree_level in _GRADUATE_LEVELS and p.thesis_based is False),
                 None,
             )
             if bachelor_part is not None:
-                bachelor_codes = {c for g in bachelor_part.requirement_groups for c in (g.courses or [])}
-                bachelor_semesters = [
-                    index
-                    for code in bachelor_codes
-                    if code in plan_codes
-                    for index, _ in code_to_course_ids.get(code, [])
-                ]
-                if bachelor_semesters:
-                    last_bachelor_semester = max(bachelor_semesters)
-                    combined_boundary_semester = last_bachelor_semester
-                    if grad_part is not None:
-                        grad_codes = {c for g in grad_part.requirement_groups for c in (g.courses or [])}
-                        for code in grad_codes:
-                            if code not in plan_codes or (_course_number(code) or 0) < 700:
-                                continue
-                            for index, course_id in code_to_course_ids.get(code, []):
-                                if index <= last_bachelor_semester:
-                                    add_flag(
-                                        "ineligible_course",
-                                        "error",
-                                        course_id,
-                                        f"{code} is a 700-level course in {grad_part.name}, a non-thesis "
-                                        f"program; {bachelor_part.name} still has work planned through "
-                                        f"{semesters[last_bachelor_semester].label}. Combined-program "
-                                        "undergraduates may take 700-level credits only in a thesis-based "
-                                        "program.",
-                                        False,
-                                    )
+                pending_combined.append((bachelor_part, grad_part))
 
         for req_program in requirement_programs:
             program_rank += 1
@@ -662,8 +653,28 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
                             flag_if_assumed(code, actual)
                     available -= set(branch) | {stand_in[code] for code in branch if code in stand_in}
 
+            # The bachelor's part of a combined program fills its choose groups with undergraduate
+            # courses first (minor courses and extra completed credit included), then the graduate
+            # courses its partner declares as shared, then other graduate courses: a graduate course
+            # only counts toward the bachelor's when nothing else can fill the group, so the plan's
+            # overlap with the master's stays at what it really needs (cap checked below, BUG-060).
+            # A stable sort: the existing order holds within each tier, and a plan outside a
+            # combined program keeps exactly the old order.
+            combined_bachelor = bool(program.combines) and req_program.degree_level == "bachelor"
+            declared_shared = {
+                code
+                for partner in requirement_programs
+                for dc in partner.double_counts_with
+                if dc.program_id == req_program.program_id
+                for code in dc.shared_courses
+            }
+
             for group in choose_with_list + choose_without_list:
                 candidates = group.courses if group.courses else sorted(available)
+                if combined_bachelor:
+                    candidates = sorted(
+                        candidates, key=lambda code: _combined_fill_tier(code, plan_codes, stand_in, declared_shared)
+                    )
                 # A graduate-degree elective group with no fixed course list still can't be filled
                 # by an undergraduate-level course (BUG-043): the Graduate Catalog says
                 # undergraduate courses don't count toward a graduate degree's requirements. A
@@ -755,6 +766,40 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
                 f"over the {double_count.shared_credit_limit}-credit cap.",
                 False,
             )
+
+    # Where a combined program's bachelor's part ends: the last semester holding a planned course
+    # that counts toward one of its groups. A graduate course its elective lists name, but that the
+    # plan counts only toward the master's, does not keep the bachelor's open.
+    for bachelor_part, grad_part in pending_combined:
+        bachelor_semesters = [
+            index
+            for code in plan_codes
+            if any(entry.program_id == bachelor_part.program_id for entry in counts.get(code, []))
+            for index, _ in code_to_course_ids.get(code, [])
+        ]
+        if not bachelor_semesters:
+            continue
+        last_bachelor_semester = max(bachelor_semesters)
+        combined_boundary_semester = last_bachelor_semester
+        if grad_part is None:
+            continue
+        grad_codes = {c for g in grad_part.requirement_groups for c in (g.courses or [])}
+        for code in sorted(grad_codes):
+            if code not in plan_codes or (_course_number(code) or 0) < 700:
+                continue
+            for index, course_id in code_to_course_ids.get(code, []):
+                if index <= last_bachelor_semester:
+                    add_flag(
+                        "ineligible_course",
+                        "error",
+                        course_id,
+                        f"{code} is a 700-level course in {grad_part.name}, a non-thesis "
+                        f"program; {bachelor_part.name} still has work planned through "
+                        f"{semesters[last_bachelor_semester].label}. Combined-program "
+                        "undergraduates may take 700-level credits only in a thesis-based "
+                        "program.",
+                        False,
+                    )
 
     # No semester over the Mines per-term credit limit (BUG-026a): graduate throughout for a
     # master's/PhD student, graduate only after the bachelor's part is done for a combined student,

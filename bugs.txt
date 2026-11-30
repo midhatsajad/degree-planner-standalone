@@ -2023,3 +2023,49 @@ BUG-061  MNGN525 has no prerequisites in the data, so plans can schedule
              MNGN321 or the equivalent-course exception. Covered by
              test_bug_061_mngn525_needs_math455 in
              data/tools/test_course_data_fixes.py
+
+BUG-062  A combined program's bachelor's part fills its electives with
+         graduate courses first, and ends with the last course its lists
+         name, so a valid BS+MS plan double-counts too much and has its
+         700-level project flagged
+  Status:    Fixed
+  Owner:     Midhat Sajad (validator); fixed by Samantha Clapp, who also
+             changed agent/chat_tools.py (her part) to match
+  Where:     backend/src/degree_planner_backend/validator.py (choose_credits
+             fill order; combined_boundary_semester and the 700-level check);
+             backend/src/degree_planner_backend/agent/chat_tools.py
+             (_combined_boundary_semester)
+  Found:     2026-11-29 by the eval (Example 5, four runs, results folders
+             backend/eval/results/2026-11-29T13-37-56, T18-24-30, T18-38-05);
+             checked by Samantha with Claude
+  Steps:     plan cs-bs-ms-combined with the Geophysical Engineering minor,
+             four 400-level CSCI electives, CSCI561 and CSCI564, other
+             500-level CSCI courses, and CSCI700 in the last semester after
+             the bachelor's courses; call check_plan
+  Actual:    "share 24.0 credits, over the 6.0-credit cap" and "CSCI700 is
+             a 700-level course ... still has work planned through Fall
+             2029". The bachelor's free electives took graduate courses
+             before the minor courses (candidates were sorted by code, and
+             CSCI5xx sorts before GPGN), its CS electives took the next
+             graduate course in list order rather than a declared shared
+             one, and the bachelor's part ended at the last semester holding
+             any course on its lists (cs-electives lists 40 graduate
+             courses), counted toward it or not
+  Expected:  graduate courses count toward the bachelor's only when nothing
+             else fills the group, declared shared courses first; the
+             bachelor's ends with the last course that counts toward it
+  Fixed in:  2026-11-29, branch agent/eval-metrics-2026-11-28 (Samantha).
+             For a combined program's bachelor's part only, choose_credits
+             candidates are stable-sorted: undergraduate (below 500, with
+             placeholders) first, then the partner's declared
+             shared_courses, then other graduate courses (a plan outside a
+             combined program keeps the old order). The boundary and the
+             700-level check now run after every group is assigned, from
+             counts. chat_tools reads the boundary from the validator's
+             counts_toward instead of copying the rule. 6 tests in
+             backend/tests/test_validator_combined_fill_order.py (3 fail on
+             the old validator) and 2 in tests/test_chat_tools.py (fail on
+             the old chat tools); 1209 backend tests passing. Re-checking the
+             16 saved eval plans from 2026-11-29: only the four Example 5
+             plans changed (both flags gone, requirements met); Examples 1-4
+             unchanged

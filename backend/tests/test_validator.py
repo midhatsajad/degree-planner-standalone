@@ -303,6 +303,135 @@ def test_check_plan_flags_double_count_beyond_the_named_shared_courses(tmp_path:
     assert "2" in double_counts[0].message
 
 
+def test_check_plan_fills_free_electives_with_courses_the_partner_program_cannot_use(tmp_path: Path) -> None:
+    # BUG-061: an open (no-list) elective group used to take sorted(available) with no regard
+    # for a sibling combined-program component that can only use a narrower pool (here, a
+    # graduate program's own open elective group, which BUG-043 already restricts to >=500-level
+    # courses). AGRD500 sorts before ZELEC100 alphabetically, so the old code let prog-a's free
+    # electives claim AGRD500 first, manufacturing overlap with prog-b (which has no other
+    # candidate) even though ZELEC100 alone could fill prog-a's requirement with no overlap.
+    (tmp_path / "shared.json").write_text(
+        json.dumps(
+            {
+                "courses": [
+                    {
+                        "code": "AGRD500",
+                        "subject": "AGRD",
+                        "number": "500",
+                        "title": "A Graduate Elective",
+                        "credits": 3.0,
+                        "description": "",
+                        "prerequisites": None,
+                        "catalog_year": "2099-2000",
+                    },
+                    {
+                        "code": "ZELEC100",
+                        "subject": "ZELEC",
+                        "number": "100",
+                        "title": "An Undergraduate Elective",
+                        "credits": 3.0,
+                        "description": "",
+                        "prerequisites": None,
+                        "catalog_year": "2099-2000",
+                    },
+                ],
+                "programs": [
+                    {
+                        "program_id": "prog-a",
+                        "name": "Program A",
+                        "degree_level": "bachelor",
+                        "catalog_year": "2099-2000",
+                        "total_credits_required": 1,
+                        "requirement_groups": [
+                            {
+                                "group_id": "free-electives",
+                                "label": "Free Electives",
+                                "kind": "choose_credits",
+                                "credits_required": 3,
+                            }
+                        ],
+                    },
+                    {
+                        "program_id": "prog-b",
+                        "name": "Program B",
+                        "degree_level": "master",
+                        "catalog_year": "2099-2000",
+                        "total_credits_required": 1,
+                        "requirement_groups": [
+                            {
+                                "group_id": "electives-b",
+                                "label": "Electives",
+                                "kind": "choose_credits",
+                                "credits_required": 3,
+                            }
+                        ],
+                        "double_counts_with": [
+                            {"program_id": "prog-a", "shared_courses": [], "shared_credit_limit": 2}
+                        ],
+                    },
+                    {
+                        "program_id": "prog-combined",
+                        "name": "Program A+B Combined",
+                        "degree_level": "combined",
+                        "catalog_year": "2099-2000",
+                        "total_credits_required": 1,
+                        "requirement_groups": [],
+                        "combines": ["prog-a", "prog-b"],
+                    },
+                ],
+            }
+        )
+    )
+    connection = sqlite3.connect(":memory:")
+    refresh_database(tmp_path, connection)
+
+    plan = Plan.model_validate(
+        {
+            "student": {
+                "degree_level": "combined",
+                "programs": ["prog-combined"],
+                "catalog_year": "2099-2000",
+                "completed_courses": [],
+            },
+            "semesters": [
+                {
+                    "semester_id": "sem-1",
+                    "label": "Term 1",
+                    "courses": [
+                        {
+                            "course_id": "sem-1-agrd500",
+                            "code": "AGRD500",
+                            "title": "A Graduate Elective",
+                            "credits": 3.0,
+                            "status": "planned",
+                        },
+                        {
+                            "course_id": "sem-1-zelec100",
+                            "code": "ZELEC100",
+                            "title": "An Undergraduate Elective",
+                            "credits": 3.0,
+                            "status": "planned",
+                        },
+                    ],
+                    "total_credits": 0.0,
+                }
+            ],
+            "flags": [],
+            "summary": {"total_credits": 0.0, "total_credits_required": 0.0, "requirements_met": False},
+        }
+    )
+
+    result = check_plan(connection, plan)
+
+    # prog-b's open elective group can only use AGRD500 (>=500, BUG-043); prog-a's free electives
+    # should prefer ZELEC100, which prog-b could never use, leaving no real overlap.
+    assert {entry.program_id for entry in result.counts_toward.get("sem-1-agrd500", [])} == {"prog-b"}
+    assert {entry.program_id for entry in result.counts_toward.get("sem-1-zelec100", [])} == {"prog-a"}
+
+    double_counts = [flag for flag in result.flags if flag.type == "double_count_exceeded"]
+    assert double_counts == []
+
+
 def test_check_plan_does_not_let_free_electives_recount_a_fixed_group_s_courses(tmp_path: Path) -> None:
     # BUG-025: a course already used to satisfy an "all" group must not also count toward a
     # choose_credits group (e.g. free electives) in the same program.

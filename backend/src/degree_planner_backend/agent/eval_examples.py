@@ -179,7 +179,9 @@ def retally(folder: Path) -> list[dict[str, Any]]:
 
 
 def main(argv: list[str] | None = None, *, agent: AgentFn = loop.run_agent, check: CheckerFn = checker.run_checker,
-         out: Callable[[str], None] = print) -> int:
+         out: Callable[[str], None] = print, record_extra: Callable[[], dict[str, Any]] | None = None) -> int:
+    """record_extra, if given, is called after each run and its keys are added to that run's saved
+    record (the baseline uses it to keep the model's raw answer); the agent's records are unchanged."""
     parser = argparse.ArgumentParser(prog="eval-examples", description="Run the examples and judge each plan.")
     parser.add_argument("--example", type=int, action="append", metavar="ID", help="only this example (repeatable)")
     parser.add_argument("--runs", type=int, default=1, help="runs per example (default 1)")
@@ -233,6 +235,8 @@ def main(argv: list[str] | None = None, *, agent: AgentFn = loop.run_agent, chec
                     out(f"Claude Code could not run: {exc}. Is it installed and signed in (run `claude` once)?")
                     return 1
                 record["file_stem"] = f"ex{example.id}-run{run_number}" + ("-checker-only" if saved else "")
+                if record_extra is not None:
+                    record.update(record_extra())
                 save(folder, record)
                 records.append(record)
                 out(describe(record))

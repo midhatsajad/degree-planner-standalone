@@ -61,6 +61,10 @@ STEP_LIMIT_PROBLEM = f"The baseline stopped after {MAX_TURNS} turns without answ
 TIMEOUT_PROBLEM = f"The baseline call took longer than {loop.TIMEOUT_SECONDS} seconds and was stopped."
 NO_EXPLANATION = "The baseline answered without an explanation."
 
+# The last run's answer as the model wrote it, for the run's saved record (see main). One run at a
+# time, as the eval runner runs them.
+_last_answer: dict[str, Any] = {}
+
 _JSON_BLOCK = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL | re.IGNORECASE)
 
 
@@ -149,6 +153,20 @@ def build_prompt(connection: sqlite3.Connection, request: AgentRequest) -> str:
 # --- the answer -------------------------------------------------------------------------------
 
 
+def raw_json_block(text: str) -> str | None:
+    """The last JSON block in the answer exactly as written (unparsed), or None when there is none."""
+    blocks = _JSON_BLOCK.findall(text)
+    return blocks[-1].strip() if blocks else None
+
+
+def take_last_answer() -> dict[str, Any]:
+    """The raw answer of the run that just finished, for its record; cleared, so a run that never got
+    an answer records None instead of the previous run's."""
+    answer = {"raw_answer": _last_answer.get("text"), "raw_json": _last_answer.get("json")}
+    _last_answer.clear()
+    return answer
+
+
 def parse_answer(text: str) -> tuple[dict[str, Any] | None, str]:
     """The plan JSON from the answer (the last JSON block that is an object with semesters) and the
     explanation: its "explanation" field, or else the text before the block."""
@@ -183,6 +201,7 @@ def run_baseline(connection: sqlite3.Connection, request: AgentRequest,
                  runner: loop.Runner | None = None) -> AgentResponse:
     """One run with only the PDF tools; the answer is rebuilt and validated like the agent's last plan."""
     runner = runner or loop.run_claude
+    _last_answer.clear()
     with tempfile.TemporaryDirectory(prefix="degree-planner-baseline-") as tmp:
         config_path = Path(tmp) / "mcp.json"
         config_path.write_text(json.dumps(mcp_config()))
@@ -198,6 +217,7 @@ def run_baseline(connection: sqlite3.Connection, request: AgentRequest,
         loop.record_failure(request, STOPPED_PROBLEM, run)
         return _cannot_work(STOPPED_PROBLEM, "", usage)
     text = result.get("result") if isinstance(result.get("result"), str) else ""
+    _last_answer.update(text=text, json=raw_json_block(text))
     plan_input, explanation = parse_answer(text)
     if plan_input is None:
         return _cannot_work(NO_PLAN_PROBLEM, explanation, usage)
@@ -213,7 +233,7 @@ def main(argv: list[str] | None = None, *, runner: loop.Runner | None = None,
     --results-dir given on the command line still wins."""
     args = ["--results-dir", str(RESULTS_DIR), *(sys.argv[1:] if argv is None else argv)]
     agent = (lambda connection, request: run_baseline(connection, request, runner)) if runner else run_baseline
-    kwargs: dict[str, Any] = {"agent": agent, "out": out}
+    kwargs: dict[str, Any] = {"agent": agent, "out": out, "record_extra": take_last_answer}
     if check is not None:
         kwargs["check"] = check
     return eval_examples.main(args, **kwargs)

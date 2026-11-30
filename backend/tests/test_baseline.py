@@ -280,3 +280,49 @@ def test_main_runs_the_examples_and_saves_to_its_own_folder(tmp_path: Path, monk
     record = json.loads((folder / "ex1-run1.json").read_text())
     assert record["outcome"] == "pass"
     assert record["agent"]["usage"] == {"input_tokens": 9000, "output_tokens": 800, "steps": 1}
+
+
+# --- the raw answer in each run's record --------------------------------------------------------
+
+
+def eval_setup(tmp_path: Path) -> dict[str, Path]:
+    examples = tmp_path / "examples"
+    examples.mkdir()
+    (examples / "ex1.json").write_text(json.dumps({
+        "id": 1, "name": "one", "difficulty": "simple", "request": make_request().model_dump(mode="json"),
+        "also_must": [{"type": "not_planned", "codes": ["HNRS105"]}]}))
+    data = tmp_path / "data"
+    data.mkdir()
+    (data / "data.json").write_text(json.dumps({"courses": COURSES, "programs": PROGRAMS[1:2]}))
+    db = tmp_path / "catalog.db"
+    conn = sqlite3.connect(db)
+    refresh_database(data, conn)
+    conn.close()
+    return {"examples": examples, "db": db, "results": tmp_path / "results"}
+
+
+def run_main(setup: dict[str, Path], runner, *args: str) -> list[dict]:
+    lines: list[str] = []
+    code = baseline.main(["--db", str(setup["db"]), "--examples-dir", str(setup["examples"]),
+                          "--results-dir", str(setup["results"]), *args], runner=runner, out=lines.append)
+    assert code == 0, lines
+    (folder,) = setup["results"].iterdir()
+    return [json.loads(p.read_text()) for p in sorted(folder.glob("ex1-run*.json"))]
+
+
+def test_a_thrown_out_plan_still_keeps_the_raw_answer(tmp_path: Path) -> None:
+    text = 'Here it is.\n```json\n{"semesters": [{"label": "Fall 2026", "courses": ["TEST101", "S&W"]}]}\n```'
+    (record,) = run_main(eval_setup(tmp_path), FakeClaude(text), "--no-checker")
+    assert record["outcome"] == "fail" and record["response"]["plan"] is None
+    assert record["raw_answer"] == text
+    assert record["raw_json"] == '{"semesters": [{"label": "Fall 2026", "courses": ["TEST101", "S&W"]}]}'
+
+
+def test_a_run_without_an_answer_records_none_not_the_previous_answer(tmp_path: Path) -> None:
+    answers = iter([FakeClaude(answer([["PREP100", "TEST101"], ["TEST102"]])), FakeClaude(timed_out=True)])
+
+    def runner(cmd, message, cwd):
+        return next(answers)(cmd, message, cwd)
+    first, second = run_main(eval_setup(tmp_path), runner, "--no-checker", "--runs", "2")
+    assert first["raw_json"] is not None and "TEST102" in first["raw_answer"]
+    assert second["raw_answer"] is None and second["raw_json"] is None

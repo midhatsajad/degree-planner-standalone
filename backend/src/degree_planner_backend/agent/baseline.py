@@ -1,10 +1,11 @@
 """Baseline for the eval (plans/AGENT-PLAN.md, task "Baseline"; agent/eval: Samantha).
 
-The simpler approach the agent is compared against: one Sonnet 5.5 call with no tools and no
-check_plan. The first message holds the student's request, the requirements of every program the
-student is in (with the programs a combined program combines), and one catalog line for each course
-those programs list and for every course those courses need first. The data comes from the same
-functions the agent's tools call (tools.get_program_requirements, lookups.get_course).
+The simpler approach the agent is compared against: ask Sonnet 5.5 once, the way a student would ask
+it without our app. The message holds only what the student gives on the setup page: degree level,
+programs (by the names the page shows), catalog year, completed courses from the transcript, start
+term, number of semesters and whether summers count. No program requirements, no catalog data and
+none of planner.md's rules: no tools, no check_plan, one answer. The system prompt only asks for the
+answer as JSON, so the eval can read the plan.
 
 The model answers once, ending with a JSON plan. The baseline turns it into an AgentResponse
 exactly as the agent's last plan is turned into one (loop._build_response: build_plan, then the
@@ -34,15 +35,12 @@ from degree_planner_backend import lookups
 from degree_planner_backend.agent import eval_examples, loop, tools
 from degree_planner_backend.agent.mcp_server import context_for
 from degree_planner_backend.agent.request_models import EXPLANATION_MAX, AgentRequest, AgentResponse, Usage
-from degree_planner_backend.models import Course
 
 # Same model and effort as the agent (planner.md), so the comparison is tools and check_plan, not the model.
 MODEL = loop.MODEL
 EFFORT = loop.EFFORT
 SYSTEM_PROMPT = Path(__file__).with_name("baseline.md").read_text(encoding="utf-8")
 RESULTS_DIR = eval_examples.RESULTS_DIR / "baseline"
-# Programs a request can bring in, with the ones they combine; far more than any real request needs.
-PROGRAMS_MAX = 12
 
 NO_PLAN_PROBLEM = "The baseline's answer had no plan in the JSON format it was asked for."
 BAD_PLAN_PROBLEM = "The baseline's plan could not be read: {detail}"
@@ -72,97 +70,56 @@ def command() -> list[str]:
 
 # --- the prompt -------------------------------------------------------------------------------
 
-
-def program_requirements(connection: sqlite3.Connection, request: AgentRequest) -> list[dict[str, Any]]:
-    """What get_program_requirements returns for each of the student's programs, then for each program
-    they combine, in that order, each once."""
-    year = request.student.catalog_year
-    queue, seen, results = list(request.student.programs), set(), []
-    while queue and len(results) < PROGRAMS_MAX:
-        program_id = queue.pop(0)
-        if program_id in seen:
-            continue
-        seen.add(program_id)
-        result = tools.get_program_requirements(connection, {"program_id": program_id, "catalog_year": year})
-        results.append({"program_id": program_id, **result} if "error" in result else result)
-        queue += result.get("combines", [])
-    return results
+DEGREE_WORDS = {
+    "bachelor": "a bachelor's degree",
+    "master": "a master's degree",
+    "phd": "a PhD",
+    "combined": "a combined bachelor's and master's degree",
+    "minor": "a minor",
+    "asi": "an area of special interest (ASI)",
+    "certificate": "a certificate",
+}
 
 
-def _lookup(connection: sqlite3.Connection, code: str, year: str) -> Course | None:
-    """The course in the student's catalog year, or in the only year that has it."""
-    for catalog_year in (year, None):
+def program_name(connection: sqlite3.Connection, program_id: str, catalog_year: str) -> str:
+    """The name the setup page shows for a program (the same name the data stores), or its id."""
+    for year in (catalog_year, None):
         try:
-            return lookups.get_course(connection, code, catalog_year)
+            return tools.clean_text(lookups.get_program(connection, program_id, year).name, tools.PROGRAM_NAME_MAX)
         except (lookups.NotFoundError, lookups.AmbiguousLookupError):
             continue
-    return None
+    return program_id
 
 
-def _codes_in(requirement: Any) -> set[str]:
-    if requirement is None:
-        return set()
-    found: set[str] = set()
-    stack = [tools.requirement_to_dict(requirement)]
-    while stack:
-        node = stack.pop()
-        if node.get("type") == "course":
-            found.add(node["code"])
-        stack += node.get("of") or []
-    return found
-
-
-def catalog_lines(connection: sqlite3.Connection, programs: list[dict[str, Any]], year: str) -> list[str]:
-    """One line per listed course, then per course they need first (prerequisites and corequisites,
-    followed all the way down), sorted by code. A code missing from the catalog gets a line saying so."""
-    listed = {code for program in programs for group in program.get("requirement_groups", [])
-              for code in group.get("courses") or []}
-    courses: dict[str, Course | None] = {}
-    frontier = set(listed)
-    while frontier:
-        code = frontier.pop()
-        course = courses[code] = _lookup(connection, code, year)
-        if course is not None:
-            frontier |= (_codes_in(course.prerequisites) | _codes_in(course.corequisites)) - courses.keys()
-    lines = []
-    for code in sorted(courses):
-        course = courses[code]
-        if course is None:
-            lines.append(f"{code}: not in the catalog data")
-            continue
-        credits = f"{course.credits:g}"
-        if course.credits_min is not None and course.credits_max is not None and course.credits_min != course.credits_max:
-            credits = f"{course.credits:g} (variable, {course.credits_min:g}-{course.credits_max:g})"
-        parts = [
-            f"{course.code}: {tools.clean_text(course.title, tools.LABEL_MAX)}",
-            f"{credits} credits",
-            f"prerequisites: {tools.summarize_requirement(course.prerequisites)}",
-        ]
-        if course.corequisites is not None:
-            parts.append(f"corequisites: {tools.summarize_requirement(course.corequisites)}")
-        if course.equivalent_with:
-            parts.append(f"equivalent with: {', '.join(course.equivalent_with)}")
-        if course.catalog_year != year:
-            parts.append(f"catalog year {course.catalog_year}")
-        lines.append("; ".join(parts))
-    return lines
+def _completed_line(course: Any) -> str:
+    """One transcript line: code, the transcript's title when it has one, credits, and the term or the
+    school it transferred from."""
+    title = f" {tools.clean_text(course.title, tools.PROGRAM_NAME_MAX)}" if course.title else ""
+    where = f"transferred from {course.transfer_from}" if course.transfer_from else course.term
+    progress = ", in progress" if course.in_progress else ""
+    return f"- {course.code}{title} ({course.credits:g} credits, {where}{progress})"
 
 
 def build_prompt(connection: sqlite3.Connection, request: AgentRequest) -> str:
+    """The student's request in their own terms: what the setup page asks for, nothing more."""
+    student = request.student
     labels = request.semester_labels()
-    student = request.student.model_dump(mode="json", by_alias=True)
-    overrides = [{"type": o.type, "code": o.code} for o in request.overrides]
-    programs = program_requirements(connection, request)
-    lines = catalog_lines(connection, programs, request.student.catalog_year)
-    return (
-        "Plan for this student.\n\n"
-        f"Student record:\n{json.dumps(student, indent=2)}\n\n"
-        f"Semester labels, in order ({len(labels)}): {json.dumps(labels)}\n\n"
-        f"Exceptions the student already overrode: {json.dumps(overrides) if overrides else 'none'}\n\n"
-        f"Program requirements ({len(programs)}):\n{json.dumps(programs, indent=1)}\n\n"
-        f"Catalog ({len(lines)} courses: code: title; credits; prerequisites; corequisites; equivalents):\n"
-        + "\n".join(lines)
-    )
+    names = [program_name(connection, p, student.catalog_year) for p in student.programs]
+    summers = "including summers" if request.include_summers else "with no summer semesters"
+    lines = [
+        f"I'm a student at Colorado School of Mines ({student.catalog_year} catalog). "
+        f"I want {DEGREE_WORDS.get(student.degree_level, student.degree_level)}.",
+        "My programs: " + "; ".join(names) + ".",
+        f"I'm starting in {request.start_term} and want to finish in {request.semesters} semesters, {summers}.",
+    ]
+    if student.completed_courses:
+        lines.append("Courses I've already completed (from my transcript):")
+        lines += [_completed_line(c) for c in student.completed_courses]
+    else:
+        lines.append("I haven't completed any courses yet.")
+    lines.append("Please make me a semester-by-semester plan that lets me graduate on time.")
+    lines.append(f"Use these semester labels: {json.dumps(labels)}")
+    return "\n".join(lines)
 
 
 # --- the answer -------------------------------------------------------------------------------

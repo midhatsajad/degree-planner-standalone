@@ -15,8 +15,8 @@ from degree_planner_backend.agent.loop import ClaudeRun
 from degree_planner_backend.agent.request_models import AgentRequest, Usage
 from degree_planner_backend.data_loader import refresh_database
 
-# A combined program whose two parts hold the requirements, so the prompt must follow combines.
-# TEST102 needs PREP100, which no program lists: the prompt must still give its catalog line.
+# A combined program with two parts, and TEST102 needing PREP100 (which no program lists): the
+# validator knows all of this, and the baseline's prompt must give the model none of it.
 PROGRAMS = [
     {"program_id": "tiny-combined", "name": "Tiny Combined", "degree_level": "combined", "catalog_year": "2026-2027",
      "total_credits_required": 6, "requirement_groups": [], "combines": ["tiny-bs", "tiny-ms"]},
@@ -110,33 +110,50 @@ def test_the_system_prompt_asks_for_the_json_plan_and_names_no_tool() -> None:
 # --- the prompt -------------------------------------------------------------------------------
 
 
-def test_the_prompt_holds_the_request_the_requirements_and_the_catalog(connection) -> None:
+def test_the_prompt_is_only_what_the_setup_page_asks_for(connection) -> None:
     prompt = baseline.build_prompt(connection, make_request())
-    assert '"Fall 2026", "Spring 2027"' in prompt
-    assert '"program_id": "tiny-bs"' in prompt
-    assert "TEST101: Test course TEST101; 3 credits; prerequisites: none" in prompt
-    assert "TEST102: Test course TEST102; 3 credits; prerequisites: PREP100" in prompt
-    # Not listed by any program, but TEST102 needs it first.
-    assert "PREP100: Test course PREP100; 1 credits; prerequisites: none" in prompt
-    # Not listed and not needed by a listed course.
-    assert "TEST501" not in prompt
+    assert "I want a bachelor's degree." in prompt
+    assert "My programs: Tiny BS." in prompt  # the name the setup page shows, not the id
+    assert "starting in Fall 2026 and want to finish in 2 semesters, with no summer semesters" in prompt
+    assert "I haven't completed any courses yet." in prompt
+    assert '["Fall 2026", "Spring 2027"]' in prompt
+    # Nothing from our data or rules: no requirements, no course titles, credits or prerequisites.
+    for leaked in ("tiny-bs", "Core", "TEST101", "TEST102", "PREP100", "Test course", "prerequisite", "18 credits"):
+        assert leaked not in prompt
 
 
-def test_the_prompt_follows_combines_to_both_parts(combined_connection) -> None:
+def test_the_prompt_names_every_program_and_the_degree_level(combined_connection) -> None:
     prompt = baseline.build_prompt(combined_connection, make_request(["tiny-combined"], "combined"))
-    for program_id in ("tiny-combined", "tiny-bs", "tiny-ms"):
-        assert f'"program_id": "{program_id}"' in prompt
-    assert "Program requirements (3)" in prompt
-    assert "TEST501: Test course TEST501" in prompt
+    assert "I want a combined bachelor's and master's degree." in prompt
+    assert "My programs: Tiny Combined." in prompt
+    # The parts a combined program combines are not looked up for the model.
+    assert "Tiny BS" not in prompt and "Tiny MS" not in prompt
 
 
-def test_a_listed_code_missing_from_the_catalog_is_said_so(tmp_path: Path) -> None:
-    program = PROGRAMS[1] | {"requirement_groups": [
-        {"group_id": "core", "label": "Core", "kind": "all", "courses": ["TEST101", "GONE999"]}]}
-    (tmp_path / "data.json").write_text(json.dumps({"courses": COURSES, "programs": [program]}))
-    conn = sqlite3.connect(":memory:")
-    refresh_database(tmp_path, conn)
-    assert "GONE999: not in the catalog data" in baseline.build_prompt(conn, make_request())
+def test_the_prompt_lists_the_transcript_and_summers(connection) -> None:
+    request = AgentRequest.model_validate({
+        "student": {"degree_level": "bachelor", "programs": ["tiny-bs"], "catalog_year": "2026-2027",
+                    "completed_courses": [
+                        {"code": "MATH111", "credits": 4, "term": "Fall 2025"},
+                        {"code": "FREE1XX", "credits": 3, "term": "transfer", "transfer_from": "Front Range",
+                         "title": "Art History"},
+                        {"code": "CSCI128", "credits": 3, "term": "Spring 2026", "in_progress": True}]},
+        "semesters": 3, "start_term": "Fall 2026", "include_summers": True})
+    prompt = baseline.build_prompt(connection, request)
+    assert "- MATH111 (4 credits, Fall 2025)" in prompt
+    assert "- FREE1XX Art History (3 credits, transferred from Front Range)" in prompt
+    assert "- CSCI128 (3 credits, Spring 2026, in progress)" in prompt
+    assert "including summers" in prompt
+    assert '["Fall 2026", "Spring 2027", "Summer 2027"]' in prompt
+
+
+def test_an_unknown_program_id_is_shown_as_is(connection) -> None:
+    assert baseline.program_name(connection, "no-such-program", "2026-2027") == "no-such-program"
+
+
+def test_the_system_prompt_holds_only_the_answer_format() -> None:
+    for rule in ("credit", "prerequisite", "requirement", "combined", "minor", "summer", "Mines"):
+        assert rule not in baseline.SYSTEM_PROMPT
 
 
 # --- the answer -------------------------------------------------------------------------------

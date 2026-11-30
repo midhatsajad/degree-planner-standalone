@@ -1,13 +1,19 @@
 """Baseline for the eval (plans/AGENT-PLAN.md, task "Baseline"; agent/eval: Samantha).
 
-The simpler approach the agent is compared against: ask Sonnet 5.5 once, the way a student would ask
-it without our app. The message holds only what the student gives on the setup page: degree level,
-programs (by the names the page shows), catalog year, completed courses from the transcript, start
-term, number of semesters and whether summers count. No program requirements, no catalog data and
-none of planner.md's rules: no tools, no check_plan, one answer. The system prompt only asks for the
-answer as JSON, so the eval can read the plan.
+The simpler approach the agent is compared against: Sonnet 5.5 asked the way a student would ask it
+without our app, able to read the official Mines catalog PDFs in data/ as a student could read them on
+the web. The message holds only what the student gives on the setup page: degree level, programs (by
+the names the page shows), catalog year, completed courses from the transcript, start term, number of
+semesters and whether summers count. No program requirements, no catalog data and none of
+planner.md's rules; no check_plan.
 
-The model answers once, ending with a JSON plan. The baseline turns it into an AgentResponse
+Its only tools are list_pdfs, search_pdfs and read_pdf_pages from catalog_pdf_server.py, started with
+--tools so lookup_courses (the course CSVs) is neither listed nor callable. That server never reads
+data/json, and the database is not reachable: no planner tools, no built-in tools (files, shell,
+web). It has the agent's turn limit (planner.md maxTurns). The system prompt only says the PDFs can be
+read and asks for the answer as JSON, so the eval can read the plan.
+
+The model ends with a JSON plan. The baseline turns it into an AgentResponse
 exactly as the agent's last plan is turned into one (loop._build_response: build_plan, then the
 validator), so the eval scores both the same way.
 
@@ -18,7 +24,8 @@ backend/eval/results/baseline/<timestamp>/, apart from the agent's runs:
     uv run python -m degree_planner_backend.agent.baseline --runs 3     # every example, three times
 
 It accepts every eval-examples option (--no-checker, --tally and so on). This calls Claude Code for
-real, on the signed-in account: one baseline call and one checker run per example per run.
+real, on the signed-in account: one baseline run (up to MAX_TURNS turns) and one checker run per
+example per run.
 """
 
 from __future__ import annotations
@@ -32,7 +39,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from degree_planner_backend import lookups
-from degree_planner_backend.agent import eval_examples, loop, tools
+from degree_planner_backend.agent import catalog_pdf_server, eval_examples, loop, tools
 from degree_planner_backend.agent.mcp_server import context_for
 from degree_planner_backend.agent.request_models import EXPLANATION_MAX, AgentRequest, AgentResponse, Usage
 
@@ -41,28 +48,45 @@ MODEL = loop.MODEL
 EFFORT = loop.EFFORT
 SYSTEM_PROMPT = Path(__file__).with_name("baseline.md").read_text(encoding="utf-8")
 RESULTS_DIR = eval_examples.RESULTS_DIR / "baseline"
+# The agent's turn limit, so neither gets more room than the other.
+MAX_TURNS = loop.STEP_LIMIT
+# The catalog PDF tools only: not lookup_courses, which reads the course CSVs.
+PDF_TOOLS = ("list_pdfs", "search_pdfs", "read_pdf_pages")
+PDF_ROOT = catalog_pdf_server.DATA_DIR
 
 NO_PLAN_PROBLEM = "The baseline's answer had no plan in the JSON format it was asked for."
 BAD_PLAN_PROBLEM = "The baseline's plan could not be read: {detail}"
 STOPPED_PROBLEM = "The baseline call stopped with an error before it answered."
+STEP_LIMIT_PROBLEM = f"The baseline stopped after {MAX_TURNS} turns without answering."
 TIMEOUT_PROBLEM = f"The baseline call took longer than {loop.TIMEOUT_SECONDS} seconds and was stopped."
 NO_EXPLANATION = "The baseline answered without an explanation."
 
 _JSON_BLOCK = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL | re.IGNORECASE)
 
 
-def command() -> list[str]:
-    """`claude -p` with no tools at all (no built-in tools, no MCP server) and a single turn."""
+def mcp_config(root: Path | None = None) -> dict[str, Any]:
+    """Only the catalog PDF server, offering only the PDF tools."""
+    return {"mcpServers": {catalog_pdf_server.SERVER_NAME: {
+        "type": "stdio",
+        "command": sys.executable,  # the backend's own Python, with pypdf and mcp installed
+        "args": ["-m", "degree_planner_backend.agent.catalog_pdf_server", "--root", str(root or PDF_ROOT),
+                 "--tools", ",".join(PDF_TOOLS)],
+    }}}
+
+
+def command(config_path: Path) -> list[str]:
+    """`claude -p` with no built-in tools and only the catalog PDF server's PDF tools."""
     return [
         loop.CLAUDE_COMMAND,
         "-p",
         "--system-prompt", SYSTEM_PROMPT,
-        "--tools", "",
-        "--strict-mcp-config",  # with no --mcp-config: no MCP servers
-        "--setting-sources", "",
+        "--tools", "",  # no built-in tools: no files, shell or web
+        "--strict-mcp-config", "--mcp-config", str(config_path),  # only the catalog PDF server
+        "--allowedTools", *[f"mcp__{catalog_pdf_server.SERVER_NAME}__{t}" for t in PDF_TOOLS],
+        "--setting-sources", "",  # ignore the machine's Claude Code settings, hooks and plugins
         "--model", MODEL,
         "--effort", EFFORT,
-        "--max-turns", "1",
+        "--max-turns", str(MAX_TURNS),
         "--output-format", "json",
         "--no-session-persistence",
     ]
@@ -157,14 +181,19 @@ def _cannot_work(problem: str, explanation: str, usage: Usage) -> AgentResponse:
 
 def run_baseline(connection: sqlite3.Connection, request: AgentRequest,
                  runner: loop.Runner | None = None) -> AgentResponse:
-    """One call, no tools; the answer is rebuilt and validated like the agent's last plan."""
+    """One run with only the PDF tools; the answer is rebuilt and validated like the agent's last plan."""
     runner = runner or loop.run_claude
     with tempfile.TemporaryDirectory(prefix="degree-planner-baseline-") as tmp:
-        run = runner(command(), build_prompt(connection, request), Path(tmp))
+        config_path = Path(tmp) / "mcp.json"
+        config_path.write_text(json.dumps(mcp_config()))
+        run = runner(command(config_path), build_prompt(connection, request), Path(tmp))
     if run.timed_out:
         return _cannot_work(TIMEOUT_PROBLEM, "", Usage(input_tokens=0, output_tokens=0, steps=0))
     result = run.result or {}
     usage = loop._usage(result)
+    if result.get("subtype") == "error_max_turns":
+        loop.record_failure(request, STEP_LIMIT_PROBLEM, run)
+        return _cannot_work(STEP_LIMIT_PROBLEM, "", usage)
     if result.get("is_error") or result.get("subtype") != "success":
         loop.record_failure(request, STOPPED_PROBLEM, run)
         return _cannot_work(STOPPED_PROBLEM, "", usage)

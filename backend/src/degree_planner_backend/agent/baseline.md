@@ -1,5 +1,7 @@
 Answer the student's request.
 
+You can read the official Colorado School of Mines catalog PDFs with the tools list_pdfs, search_pdfs and read_pdf_pages.
+
 End your answer with one JSON block, fenced as ```json, and nothing after it:
 
 ```json

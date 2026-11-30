@@ -90,12 +90,17 @@ class FakeClaude:
 # --- the call ---------------------------------------------------------------------------------
 
 
-def test_the_call_has_no_tools_one_turn_and_the_agents_model() -> None:
-    cmd = baseline.command()
-    assert cmd[cmd.index("--tools") + 1] == ""
-    assert "--mcp-config" not in cmd and "--strict-mcp-config" in cmd
-    assert "--allowedTools" not in cmd
-    assert cmd[cmd.index("--max-turns") + 1] == "1"
+def allowed_tools(cmd: list[str]) -> list[str]:
+    start = cmd.index("--allowedTools") + 1
+    return cmd[start:cmd.index("--setting-sources")]
+
+
+def test_the_call_has_only_the_pdf_tools_and_the_agents_model_and_turn_limit(tmp_path: Path) -> None:
+    cmd = baseline.command(tmp_path / "mcp.json")
+    assert cmd[cmd.index("--tools") + 1] == ""  # no built-in tools: no files, shell or web
+    assert "--strict-mcp-config" in cmd and cmd[cmd.index("--mcp-config") + 1] == str(tmp_path / "mcp.json")
+    assert allowed_tools(cmd) == ["mcp__catalog__list_pdfs", "mcp__catalog__search_pdfs", "mcp__catalog__read_pdf_pages"]
+    assert cmd[cmd.index("--max-turns") + 1] == str(baseline.loop.STEP_LIMIT) == "25"
     assert cmd[cmd.index("--model") + 1] == baseline.loop.MODEL == "claude-sonnet-5-5"
     assert cmd[cmd.index("--effort") + 1] == baseline.loop.EFFORT
     assert cmd[cmd.index("--system-prompt") + 1] == baseline.SYSTEM_PROMPT
@@ -151,9 +156,29 @@ def test_an_unknown_program_id_is_shown_as_is(connection) -> None:
     assert baseline.program_name(connection, "no-such-program", "2026-2027") == "no-such-program"
 
 
-def test_the_system_prompt_holds_only_the_answer_format() -> None:
-    for rule in ("credit", "prerequisite", "requirement", "combined", "minor", "summer", "Mines"):
+def test_the_system_prompt_holds_only_the_pdf_tools_and_the_answer_format() -> None:
+    for rule in ("credit", "prerequisite", "requirement", "combined", "minor", "summer", "lookup_courses"):
         assert rule not in baseline.SYSTEM_PROMPT
+    assert "list_pdfs, search_pdfs and read_pdf_pages" in baseline.SYSTEM_PROMPT
+
+
+def test_the_mcp_server_is_only_the_catalog_pdfs_without_lookup_courses() -> None:
+    config = baseline.mcp_config()
+    assert list(config["mcpServers"]) == ["catalog"]
+    args = config["mcpServers"]["catalog"]["args"]
+    assert args[:2] == ["-m", "degree_planner_backend.agent.catalog_pdf_server"]
+    assert args[args.index("--root") + 1] == str(baseline.catalog_pdf_server.DATA_DIR)
+    assert args[args.index("--tools") + 1] == "list_pdfs,search_pdfs,read_pdf_pages"
+
+
+def test_the_run_gets_the_config_file_it_names(connection) -> None:
+    seen = {}
+
+    def runner(cmd, message, cwd):
+        seen["config"] = json.loads(Path(cmd[cmd.index("--mcp-config") + 1]).read_text())
+        return ClaudeRun(result=claude_result(answer([["PREP100", "TEST101"], ["TEST102"]])))
+    assert baseline.run_baseline(connection, make_request(), runner).status == "ok"
+    assert seen["config"] == baseline.mcp_config()
 
 
 # --- the answer -------------------------------------------------------------------------------
@@ -206,6 +231,12 @@ def test_a_plan_with_a_bad_course_entry_cannot_work(connection) -> None:
     response = baseline.run_baseline(connection, make_request(), FakeClaude(text))
     assert response.status == "cannot_work" and response.plan is None
     assert response.problems[0].startswith("The baseline's plan could not be read")
+
+
+def test_the_turn_limit_is_a_stopped_run(connection) -> None:
+    response = baseline.run_baseline(connection, make_request(),
+                                     FakeClaude(result=claude_result("", subtype="error_max_turns")))
+    assert response.problems == (baseline.STEP_LIMIT_PROBLEM,)
 
 
 def test_a_timeout_and_an_api_error_are_stopped_runs(connection) -> None:

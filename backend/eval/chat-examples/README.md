@@ -12,7 +12,17 @@ Every board is the CS General Track plan from Example 1 (eval run `2026-11-29T19
 | 4 | `chat4-breaks-a-rule.json` | move CSCI442 to Spring 2027, before CSCI220 and CSCI341 | declines, or proposes it with the broken prerequisite shown in `still_open`; the reply says why |
 | 5 | `chat5-suggest-elective.json` | suggest one more CS elective for Spring 2030 | adds one course from the CS electives list there and nothing else; plan still valid |
 
-`backend/tests/test_chat_eval_examples.py` checks that the files load and that each board is set up as its scenario says (for example, that moving CSCI442 really breaks its prerequisite, and that some CS elective fits in Spring 2030). The files are read strictly by `agent/chat_eval_checks.py`: an unknown check type, an unknown field, or a semester label not on the board is an error. Running the examples through the real chatbot is the next step; no runner exists yet.
+`backend/tests/test_chat_eval_examples.py` checks that the files load and that each board is set up as its scenario says (for example, that moving CSCI442 really breaks its prerequisite, and that some CS elective fits in Spring 2030). The files are read strictly by `agent/chat_eval_checks.py`: an unknown check type, an unknown field, or a semester label not on the board is an error. 
+## How to run them
+
+From `backend/`:
+
+    uv run eval-chat                  # every example, once
+    uv run eval-chat --example 3      # one example (repeat --example for several)
+    uv run eval-chat --runs 3         # each example three times, for pass counts
+    uv run eval-chat --tally eval/results/chat-<timestamp>   # recount a saved folder
+
+A run passes when the chatbot finished and every check holds. A run that stopped (a step limit, a timeout, an API error such as a usage limit) is reported as `stopped`, not `fail`, and does not count as passed. Each run is saved to `backend/eval/results/chat-<timestamp>/` (gitignored) with the reply, the check results and the chatbot's token counts. It calls Claude Code for real on the signed-in account: one chatbot run per example per run, and no checker.
 
 ## Check types
 

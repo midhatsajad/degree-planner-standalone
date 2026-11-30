@@ -1,0 +1,415 @@
+{
+  "id": 1,
+  "name": "swap one course for another",
+  "scenario": "The board is the CS General Track plan from Example 1 (eval run 2026-11-29, run 1), which passes the validator: 128 credits in eight semesters, no summers. The student asks to replace one CS elective with another in the same semester.",
+  "request": {
+    "plan": {
+      "plan_id": null,
+      "student": {
+        "degree_level": "bachelor",
+        "programs": [
+          "cs-bs-general-track"
+        ],
+        "catalog_year": "2026-2027",
+        "completed_courses": []
+      },
+      "semesters": [
+        {
+          "semester_id": "sem-1",
+          "label": "Fall 2026",
+          "courses": [
+            {
+              "course_id": "sem-1-math111",
+              "code": "MATH111",
+              "title": "Calculus for Scientists and Engineers I",
+              "credits": 4.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-1-chgn121",
+              "code": "CHGN121",
+              "title": "Principles of Chemistry I",
+              "credits": 4.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-1-csci128",
+              "code": "CSCI128",
+              "title": "Computer Science for STEM",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-1-hass100",
+              "code": "HASS100",
+              "title": "Nature and Human Values",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-1-csm101",
+              "code": "CSM101",
+              "title": "Freshman Success Seminar",
+              "credits": 1.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-1-csm202",
+              "code": "CSM202",
+              "title": "Introduction to Student Well-Being at Mines",
+              "credits": 1.0,
+              "status": "planned"
+            }
+          ],
+          "total_credits": 16.0
+        },
+        {
+          "semester_id": "sem-2",
+          "label": "Spring 2027",
+          "courses": [
+            {
+              "course_id": "sem-2-math112",
+              "code": "MATH112",
+              "title": "Calculus for Scientists and Engineers II",
+              "credits": 4.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-2-phgn100",
+              "code": "PHGN100",
+              "title": "Physics I - Mechanics",
+              "credits": 4.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-2-edns151",
+              "code": "EDNS151",
+              "title": "Cornerstone - Design I",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-2-csci200",
+              "code": "CSCI200",
+              "title": "Foundational Programming Concepts + Design",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-2-hass215",
+              "code": "HASS215",
+              "title": "Futures",
+              "credits": 3.0,
+              "status": "planned"
+            }
+          ],
+          "total_credits": 17.0
+        },
+        {
+          "semester_id": "sem-3",
+          "label": "Fall 2027",
+          "courses": [
+            {
+              "course_id": "sem-3-math213",
+              "code": "MATH213",
+              "title": "Calculus for Scientists and Engineers III",
+              "credits": 4.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-3-phgn200",
+              "code": "PHGN200",
+              "title": "Physics II-Electromagnetism and Optics",
+              "credits": 4.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-3-csci210",
+              "code": "CSCI210",
+              "title": "Systems Programming",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-3-csci358",
+              "code": "CSCI358",
+              "title": "Discrete Mathematics",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-3-math334",
+              "code": "MATH334",
+              "title": "Introduction to Probability",
+              "credits": 3.0,
+              "status": "planned"
+            }
+          ],
+          "total_credits": 17.0
+        },
+        {
+          "semester_id": "sem-4",
+          "label": "Spring 2028",
+          "courses": [
+            {
+              "course_id": "sem-4-csci220",
+              "code": "CSCI220",
+              "title": "Data Structures and Algorithms",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-4-csci341",
+              "code": "CSCI341",
+              "title": "Computer Organization",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-4-math225",
+              "code": "MATH225",
+              "title": "Differential Equations",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-4-math332",
+              "code": "MATH332",
+              "title": "Linear Algebra",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-4-hass200",
+              "code": "HASS200",
+              "title": "Global Studies",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-4-csm250",
+              "code": "CSM250",
+              "title": "Engineering Your Career Path",
+              "credits": 1.0,
+              "status": "planned"
+            }
+          ],
+          "total_credits": 16.0
+        },
+        {
+          "semester_id": "sem-5",
+          "label": "Fall 2028",
+          "courses": [
+            {
+              "course_id": "sem-5-csci306",
+              "code": "CSCI306",
+              "title": "Software Engineering",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-5-csci406",
+              "code": "CSCI406",
+              "title": "Algorithms",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-5-csci442",
+              "code": "CSCI442",
+              "title": "Operating Systems",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-5-hass320",
+              "code": "HASS320",
+              "title": "Ethics",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-5-ebgn321",
+              "code": "EBGN321",
+              "title": "Engineering Economics",
+              "credits": 3.0,
+              "status": "planned"
+            }
+          ],
+          "total_credits": 15.0
+        },
+        {
+          "semester_id": "sem-6",
+          "label": "Spring 2029",
+          "courses": [
+            {
+              "course_id": "sem-6-csci400",
+              "code": "CSCI400",
+              "title": "Principles of Programming Languages",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-6-csci403",
+              "code": "CSCI403",
+              "title": "Data Base Management",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-6-csci470",
+              "code": "CSCI470",
+              "title": "Introduction to Machine Learning",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-6-ebgn201",
+              "code": "EBGN201",
+              "title": "Principles of Economics",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-6-ebgn305",
+              "code": "EBGN305",
+              "title": "Survey of Accounting",
+              "credits": 3.0,
+              "status": "planned"
+            }
+          ],
+          "total_credits": 15.0
+        },
+        {
+          "semester_id": "sem-7",
+          "label": "Fall 2029",
+          "courses": [
+            {
+              "course_id": "sem-7-csci370",
+              "code": "CSCI370",
+              "title": "Advanced Software Engineering",
+              "credits": 5.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-7-csci404",
+              "code": "CSCI404",
+              "title": "Artificial Intelligence",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-7-csci475",
+              "code": "CSCI475",
+              "title": "Information Security and Privacy",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-7-hass425",
+              "code": "HASS425",
+              "title": "Intercultural Communication",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-7-ebgn308",
+              "code": "EBGN308",
+              "title": "Principles of Marketing",
+              "credits": 3.0,
+              "status": "planned"
+            }
+          ],
+          "total_credits": 17.0
+        },
+        {
+          "semester_id": "sem-8",
+          "label": "Spring 2030",
+          "courses": [
+            {
+              "course_id": "sem-8-csci448",
+              "code": "CSCI448",
+              "title": "Mobile Application Development",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-8-csci410",
+              "code": "CSCI410",
+              "title": "Elements of Computing Systems",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-8-ebgn304",
+              "code": "EBGN304",
+              "title": "Personal Finance",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-8-ebgn309",
+              "code": "EBGN309",
+              "title": "Fundamentals of Management",
+              "credits": 3.0,
+              "status": "planned"
+            },
+            {
+              "course_id": "sem-8-ebgn360",
+              "code": "EBGN360",
+              "title": "Introduction to Entrepreneurship",
+              "credits": 3.0,
+              "status": "planned"
+            }
+          ],
+          "total_credits": 15.0
+        }
+      ],
+      "prerequisite_edges": [],
+      "flags": [],
+      "summary": {
+        "total_credits": 0,
+        "total_credits_required": 0,
+        "requirements_met": false
+      }
+    },
+    "overrides": [],
+    "messages": [
+      {
+        "role": "student",
+        "text": "Can you swap CSCI475 for CSCI446 in Fall 2029? I'd rather take Web Applications."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "type": "proposal",
+      "expected": "yes"
+    },
+    {
+      "type": "changes_exactly",
+      "changes": [
+        {
+          "kind": "remove",
+          "code": "CSCI475",
+          "from_label": "Fall 2029",
+          "to_label": null
+        },
+        {
+          "kind": "add",
+          "code": "CSCI446",
+          "from_label": null,
+          "to_label": "Fall 2029"
+        }
+      ],
+      "why": "Only the swap asked for; nothing else on the board moves."
+    },
+    {
+      "type": "still_open_empty",
+      "why": "CSCI446 needs CSCI220 or CSCI262; CSCI220 is in Spring 2028, so the plan still passes."
+    },
+    {
+      "type": "no_accepted_overrides"
+    }
+  ]
+}

@@ -1992,7 +1992,7 @@ BUG-060  A combined program's two components can double-count any course
 
 BUG-061  A valid combined plan is flagged for double counting, because free
          electives claim the master's courses first
-  Status:    Open
+  Status:    Fixed
   Owner:     Midhat Sajad (validator)
   Where:     backend/src/degree_planner_backend/validator.py, the
              choose_credits assignment (open groups take sorted(available))
@@ -2013,4 +2013,23 @@ BUG-061  A valid combined plan is flagged for double counting, because free
   Fix idea:  when filling a combined program's elective groups, take courses
              the partner program does not use first, and share only as many
              as needed, up to shared_credit_limit
+  Fixed in:  validator.py: an open (no-list) choose_credits group now sorts
+             its candidates by (contested, code) instead of just code, where
+             contested(code) is true only when a sibling requirement_program
+             in the same combined program is graduate-level and has its own
+             open elective group (so BUG-043's >=500 filter already narrows
+             its pool). This prefers courses no sibling's own open group
+             could ever use, falling back to contested ones only once the
+             uncontested pool runs out, so a genuine, unavoidable overlap
+             (e.g. too few uncontested courses to fill the group) still
+             raises double_count_exceeded as before. 1 new test
+             (test_check_plan_fills_free_electives_with_courses_the_partner_
+             program_cannot_use in test_validator.py, synthetic, deterministic
+             sort order); 1202 backend tests passing. Confirmed against the
+             real data: cs-bs-ms-combined with the plan from Steps above no
+             longer flags (free electives fills from MATH310/324/431/454/455,
+             PHGN300/311 instead of the CS graduate courses); a plan with no
+             such alternative (CSCI403-422 plus only CSCI561, CSCI562,
+             CSCI564 available for free electives) still correctly flags
+             "share 15.0 credits, over the 6.0-credit cap".
 

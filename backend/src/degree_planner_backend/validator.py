@@ -579,6 +579,24 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
                 g for g in req_program.requirement_groups if g.kind == "choose_credits" and not g.courses
             ]
 
+            # BUG-061: an open (no-list) elective group used to take sorted(available) with no
+            # regard for a sibling combined-program component that can only fill its own open
+            # elective group from a narrower pool (e.g. BUG-043's graduate-only >=500 filter,
+            # below). That let an avoidable choice here (any course would do) manufacture overlap
+            # that the sibling's group had no choice but to also need, which double_counts_with
+            # then flagged (BUG-060) even though unshared courses could have filled this group
+            # instead. Only matters when a sibling program is graduate-level with an open elective
+            # group of its own; otherwise every course is equally "contested" and order is moot.
+            sibling_grad_only_elective = any(
+                sibling is not req_program
+                and sibling.degree_level in _GRADUATE_LEVELS
+                and any(g.kind == "choose_credits" and not g.courses for g in sibling.requirement_groups)
+                for sibling in requirement_programs
+            )
+
+            def contested(code: str) -> bool:
+                return sibling_grad_only_elective and (_course_number(code) or 0) >= 500
+
             for group in all_groups:
                 listed = group.courses or []
                 missing = [code for code in listed if code not in plan_codes and code not in stand_in]
@@ -663,7 +681,7 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
                     available -= set(branch) | {stand_in[code] for code in branch if code in stand_in}
 
             for group in choose_with_list + choose_without_list:
-                candidates = group.courses if group.courses else sorted(available)
+                candidates = group.courses if group.courses else sorted(available, key=lambda code: (contested(code), code))
                 # A graduate-degree elective group with no fixed course list still can't be filled
                 # by an undergraduate-level course (BUG-043): the Graduate Catalog says
                 # undergraduate courses don't count toward a graduate degree's requirements. A

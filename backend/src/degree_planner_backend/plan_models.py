@@ -89,6 +89,8 @@ FlagType = Literal[
     # a fall or spring graduate semester with under 1 credit (BUG-057): the Graduate Catalog
     # requires at least 1 credit every fall and spring, or the degree program is terminated
     "semester_underload",
+    # a course planned in a term, or a year parity, the catalog says it is not offered in (BUG-045)
+    "term_not_offered",
 ]
 FlagSeverity = Literal["error", "warning"]
 

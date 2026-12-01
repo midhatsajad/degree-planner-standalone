@@ -28,6 +28,54 @@ def test_bug_056_free_text_notes_show_each_courses_own_prerequisite_text(tmp_pat
     assert wrong == []
 
 
+def test_bug_045_single_leading_term_marker():
+    assert build_courses_json.terms_and_years("(I) Topics in...") == (["fall"], None)
+    assert build_courses_json.terms_and_years("(II) Topics in...") == (["spring"], None)
+    assert build_courses_json.terms_and_years("(S) Topics in...") == (["summer"], None)
+
+
+def test_bug_045_multi_term_marker_sorts_fall_spring_summer():
+    assert build_courses_json.terms_and_years("(S, I) Topics in...") == (["fall", "summer"], None)
+    assert build_courses_json.terms_and_years("(I, II, S) Pilot course...") == (["fall", "spring", "summer"], None)
+
+
+def test_bug_045_marker_after_an_equivalent_with_prefix():
+    # CBEN511's real shape.
+    assert build_courses_json.terms_and_years("Equivalent with CBEN411, (II) This course relates...")[0] == ["spring"]
+
+
+def test_bug_045_explicit_even_or_odd_years():
+    assert build_courses_json.terms_and_years("Offered in even years.") == (None, "even")
+    assert build_courses_json.terms_and_years("Taught every other year. Offered in odd years.") == (None, "odd")
+
+
+def test_bug_045_ambiguous_year_phrasing_is_left_unset():
+    # "every other year"/"alternate years"/"every two years" never say which years, unlike "even"/"odd years".
+    for text in ("Taught every other year.", "Offered in alternate years.", "Offered every two years."):
+        assert build_courses_json.terms_and_years(text) == (None, None)
+
+
+def test_bug_045_term_and_year_combo_with_no_leading_marker():
+    # ROBO529/ROBO567's real shape: no "(I)"/"(II)" marker at all, only this sentence.
+    assert build_courses_json.terms_and_years("Some description. Offered Spring semester of odd years.") == (["spring"], "odd")
+    assert build_courses_json.terms_and_years("Offered fall semester, even years. 3 hours lecture.") == (["fall"], "even")
+
+
+def test_bug_045_combo_phrasing_does_not_match_an_unrelated_mention_of_a_semester():
+    # GEOL521's real shape: "a seminar in the spring semester" is part of the course, not a term restriction, and
+    # the course's real year restriction ("alternate years") states no parity, so nothing is set from either phrase.
+    terms, years = build_courses_json.terms_and_years(
+        "(I, S) Field study ... Course involves a seminar in the spring semester that focuses on the geology ... "
+        "Offered alternate years when student demand is sufficient."
+    )
+    assert terms == ["fall", "summer"]  # from the leading marker, not the unrelated "spring semester" mention
+    assert years is None
+
+
+def test_bug_045_no_signal_at_all():
+    assert build_courses_json.terms_and_years("Introduction to widgets. 3 hours lecture; 3 semester hours.") == (None, None)
+
+
 KNOWN = {"CSCI128", "CSCI102", "HASS100", "HASS327"}
 
 

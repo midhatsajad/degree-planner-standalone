@@ -91,6 +91,41 @@ def credits(raw: str) -> tuple[float, bool]:
     return (float(m.group(2) or m.group(1)), m.group(2) is not None)  # a range uses its upper bound
 
 
+# BUG-045: the catalog's "(I)"/"(II)"/"(S)" term marker (fall/spring/summer), its "(I, II, S)" form
+# (explicitly every term), and "Offered in even/odd years" phrasing. A leading marker can follow an
+# "Equivalent with ..., " prefix (CBEN511) or, once, a repeated title fragment (MNGN301's sibling
+# MNGN... "INTRODUCTORY MINING (I, II) Survey..."); search() rather than requiring position 0 covers
+# both without a position check, and no course in the current catalog has a second, unrelated match
+# of this exact shape later in its description.
+_TERM_LETTERS = {"I": "fall", "II": "spring", "S": "summer"}
+_TERM_ORDER = ["fall", "spring", "summer"]
+_LEADING_TERM_MARKER = re.compile(r"\((I{1,2}|S)(,\s?(I{1,2}|S))*\)")
+_YEAR_PARITY = re.compile(r"\b(even|odd)\s+years?\b", re.I)
+# A course with no "(I)"/"(II)" marker at all can still name its one term this way (ROBO529,
+# ROBO567); anchored on "Offered" so it does not also match an unrelated "spring semester" named in
+# the body of the description (GEOL521's seminar, which is held in spring but not offered only then).
+_TERM_YEAR_COMBO = re.compile(r"Offered\s+(Fall|Spring)\s+semesters?,?\s*(?:of\s+)?(even|odd)\s+years?", re.I)
+
+
+def terms_and_years(description: str) -> tuple[list[str] | None, str | None]:
+    """BUG-045: terms_offered and offered_years for the data format (docs/data-format.md). Both
+    are left unset (None) when the catalog says nothing about it; ambiguous phrasing with no stated
+    parity ("every other year", "alternate years", "every two years") is also left unset, since the
+    text alone cannot say which years those are (see data/CONFLICT-LOG.md)."""
+    marker = _LEADING_TERM_MARKER.search(description)
+    terms = None
+    if marker:
+        letters = [t.strip() for t in marker.group(0).strip("()").split(",")]
+        terms = sorted({_TERM_LETTERS[t] for t in letters}, key=_TERM_ORDER.index)
+    years_match = _YEAR_PARITY.search(description)
+    years = years_match.group(1).lower() if years_match else None
+    if terms is None:
+        combo = _TERM_YEAR_COMBO.search(description)
+        if combo:
+            terms = [combo.group(1).lower()]
+    return terms, years
+
+
 def equivalents(description: str) -> list[str]:
     """Course codes named in a leading "Equivalent with ..." (placeholders like LAIS1XX do not match)."""
     m = EQUIVALENT.match(description or "")
@@ -349,6 +384,13 @@ def build() -> tuple[list[dict], dict[str, list[str]], Counter]:
             stats["graduate-only courses without a source URL"] += 1
         if not course["description"]:
             stats["courses with no description"] += 1
+        terms, years = terms_and_years(r["description"])
+        if terms:
+            course["terms_offered"] = terms
+            stats["courses with terms_offered parsed (BUG-045)"] += 1
+        if years:
+            course["offered_years"] = years
+            stats["courses with offered_years parsed (BUG-045)"] += 1
         courses.append(course)
 
         def refs(req):

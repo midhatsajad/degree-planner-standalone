@@ -100,6 +100,15 @@ class Course(BaseModel):
     # BUG-023(a): a catalog year is always a "2026-2027"-shaped range, never free text.
     catalog_year: str = Field(pattern=_CATALOG_YEAR)
     source: Source | None = None
+    # BUG-045: the catalog's (I)/(II)/(S) term marker, parsed by data/tools/build_courses_json.py.
+    # None means the catalog does not say (most courses); an explicit ["fall", "spring", "summer"]
+    # (the catalog's "(I, II, S)") means every term, not "unknown" — the validator treats both the
+    # same (no flag), but the data keeps the two facts apart.
+    terms_offered: list[Literal["fall", "spring", "summer"]] | None = None
+    # BUG-045: set only when the catalog states which years ("Offered in even years"); None for
+    # ambiguous phrasing with no stated parity ("every other year", "alternate years") as well as
+    # for a course the catalog says nothing about.
+    offered_years: Literal["even", "odd"] | None = None
 
     @field_validator("code", mode="before")
     @classmethod

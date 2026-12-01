@@ -173,7 +173,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/advmanufacturing/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "AMFG521",
@@ -187,7 +190,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/advmanufacturing/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "AMFG522",
@@ -229,7 +235,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/advmanufacturing/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "AMFG541",
@@ -323,7 +332,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/advmanufacturing/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "AMFG599",
@@ -420,7 +433,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/biol/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "BIOL410",
@@ -531,7 +548,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/biol/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "BIOL499",
@@ -630,7 +652,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/biol/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "BIOL598",
@@ -644,7 +670,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/biol/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "BIOL599",
@@ -658,7 +689,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/biol/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "BIOL707",
@@ -672,7 +708,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/biol/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "BIOLADD",
@@ -2712,7 +2753,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CBEN508",
@@ -2795,6 +2840,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
    },
+   "terms_offered": [
+    "spring"
+   ],
    "equivalent_with": [
     "CBEN411"
    ]
@@ -2854,7 +2902,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CBEN519",
@@ -2973,7 +3024,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CBEN532",
@@ -3046,7 +3100,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CBEN555",
@@ -3080,7 +3137,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CBEN569",
@@ -3095,6 +3155,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
    },
+   "terms_offered": [
+    "fall"
+   ],
    "equivalent_with": [
     "MEGN569",
     "MLGN569",
@@ -3167,7 +3230,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CBEN599",
@@ -3181,7 +3249,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CBEN604",
@@ -3277,7 +3350,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CBEN620",
@@ -3294,7 +3370,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CBEN624",
@@ -3351,7 +3430,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CBEN645",
@@ -3396,7 +3478,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CBEN698",
@@ -3424,7 +3509,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CBEN707",
@@ -3438,7 +3528,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CCUS520",
@@ -3536,7 +3631,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CEEN199",
@@ -3550,7 +3649,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CEEN210",
@@ -3612,7 +3715,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CEEN299",
@@ -3626,7 +3733,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CEEN301",
@@ -4003,7 +4114,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CEEN350",
@@ -4051,7 +4167,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CEEN399",
@@ -4194,7 +4314,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "offered_years": "even"
   },
   {
    "code": "CEEN411",
@@ -4259,7 +4380,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CEEN422",
@@ -4319,7 +4443,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "CEEN426",
@@ -4333,7 +4461,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CEEN427",
@@ -4438,7 +4569,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CEEN443",
@@ -4533,7 +4667,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CEEN461",
@@ -4767,7 +4904,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CEEN499",
@@ -4795,7 +4936,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CEEN505",
@@ -4809,7 +4954,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CEEN506",
@@ -4826,7 +4974,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CEEN510",
@@ -4843,7 +4994,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "CEEN511",
@@ -4860,7 +5015,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CEEN512",
@@ -4875,6 +5033,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
    },
+   "terms_offered": [
+    "fall"
+   ],
    "equivalent_with": [
     "CEEN411"
    ]
@@ -4908,7 +5069,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CEEN519",
@@ -4925,7 +5089,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CEEN523",
@@ -4956,7 +5123,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CEEN526",
@@ -5004,7 +5174,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CEEN531",
@@ -5053,6 +5226,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
    },
+   "terms_offered": [
+    "spring"
+   ],
    "equivalent_with": [
     "CEEN433"
    ]
@@ -5181,7 +5357,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "offered_years": "odd"
   },
   {
    "code": "CEEN545",
@@ -5212,7 +5389,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CEEN547",
@@ -5290,7 +5471,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CEEN551",
@@ -5318,7 +5502,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CEEN556",
@@ -5333,6 +5520,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
    },
+   "terms_offered": [
+    "fall"
+   ],
    "equivalent_with": [
     "MNGN556"
    ]
@@ -5377,7 +5567,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CEEN564",
@@ -5405,7 +5598,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CEEN570",
@@ -5419,7 +5615,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CEEN571",
@@ -5479,7 +5679,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CEEN573",
@@ -5538,7 +5741,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CEEN581",
@@ -5552,7 +5759,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CEEN582",
@@ -5617,7 +5827,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CEEN585L",
@@ -5665,7 +5878,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CEEN589",
@@ -5818,7 +6034,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CEEN599",
@@ -5832,7 +6053,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CEEN599AA",
@@ -6070,7 +6296,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CEEN699",
@@ -6084,7 +6315,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CEEN707",
@@ -6098,7 +6334,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/civileng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CHGC503",
@@ -6115,7 +6356,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemgeo/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CHGC504",
@@ -6132,7 +6376,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemgeo/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGC505",
@@ -6147,6 +6394,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemgeo/"
    },
+   "terms_offered": [
+    "spring"
+   ],
    "equivalent_with": [
     "CHGN403"
    ]
@@ -6240,7 +6490,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemgeo/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGC527",
@@ -6322,7 +6575,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemgeo/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CHGC599",
@@ -6336,7 +6594,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemgeo/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CHGC698",
@@ -6350,7 +6613,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemgeo/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CHGC699",
@@ -6364,7 +6632,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chemgeo/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CHGC707",
@@ -6496,7 +6769,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CHGN1XX",
@@ -6645,7 +6922,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CHGN299",
@@ -6659,7 +6940,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CHGN311",
@@ -6945,7 +7230,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CHGN398LA",
@@ -6973,7 +7262,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CHGN401",
@@ -7468,7 +7761,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CHGN498",
@@ -7482,7 +7780,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CHGN499",
@@ -7496,7 +7798,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CHGN502",
@@ -7524,7 +7830,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGN505",
@@ -7552,7 +7861,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CHGN508",
@@ -7566,7 +7878,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGN509",
@@ -7597,7 +7912,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGN511",
@@ -7623,7 +7941,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGN512",
@@ -7665,7 +7986,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CHGN520",
@@ -7709,7 +8033,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CHGN529",
@@ -7773,7 +8100,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGN538",
@@ -7790,7 +8120,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGN540",
@@ -7878,7 +8211,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGN581",
@@ -7892,7 +8228,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CHGN583",
@@ -7909,7 +8248,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGN584",
@@ -7926,7 +8268,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGN585",
@@ -7940,7 +8285,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CHGN597",
@@ -7968,7 +8316,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CHGN599",
@@ -7982,7 +8335,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CHGN625",
@@ -8013,7 +8371,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CHGN699",
@@ -8027,7 +8390,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CHGN707",
@@ -8041,7 +8409,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/chem/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CSCI101",
@@ -8114,7 +8487,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSCI199",
@@ -8128,7 +8505,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSCI1XX",
@@ -8263,7 +8644,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CSCI261",
@@ -8386,7 +8770,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSCI299",
@@ -8400,7 +8788,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSCI303",
@@ -8488,7 +8880,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CSCI341",
@@ -8605,7 +9002,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSCI399",
@@ -8619,7 +9020,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSCI400",
@@ -9703,7 +10108,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSCI499",
@@ -9717,7 +10126,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSCI500",
@@ -9749,6 +10162,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
    },
+   "terms_offered": [
+    "fall"
+   ],
    "equivalent_with": [
     "CSCI437",
     "EENG507"
@@ -9778,7 +10194,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CSCI519",
@@ -9843,7 +10262,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CSCI533",
@@ -9936,7 +10358,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CSCI544",
@@ -9968,6 +10393,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
    },
+   "terms_offered": [
+    "spring"
+   ],
    "equivalent_with": [
     "CSCI455"
    ]
@@ -10004,7 +10432,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CSCI562",
@@ -10021,7 +10452,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CSCI563",
@@ -10038,7 +10472,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CSCI564",
@@ -10148,7 +10585,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "CSCI575",
@@ -10344,7 +10784,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CSCI588",
@@ -10386,7 +10829,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CSCI599",
@@ -10400,7 +10848,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CSCI691",
@@ -10431,7 +10884,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CSCI699",
@@ -10445,7 +10903,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CSCI700",
@@ -10459,7 +10922,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CSCI707",
@@ -10473,7 +10941,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/compsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "CSED199",
@@ -10613,7 +11086,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/csed/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSED499",
@@ -10733,7 +11210,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/csed/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSED599",
@@ -10817,7 +11298,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/csm/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSM202",
@@ -10859,7 +11344,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/csm/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "CSM298",
@@ -10904,7 +11393,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/csm/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "CSM398",
@@ -11164,7 +11656,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/datascience/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "DSCI503",
@@ -11181,7 +11676,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/datascience/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "DSCI530",
@@ -11282,7 +11781,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/datascience/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "DSCI575",
@@ -11358,7 +11861,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EBGN199",
@@ -11372,7 +11879,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EBGN1XX",
@@ -11443,7 +11954,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EBGN299",
@@ -11457,7 +11972,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EBGN301",
@@ -11831,7 +12350,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EBGN399",
@@ -11845,7 +12368,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EBGN403",
@@ -12199,7 +12726,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "summer"
+   ]
   },
   {
    "code": "EBGN477",
@@ -12348,7 +12878,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EBGN502",
@@ -12436,7 +12970,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "EBGN512",
@@ -12493,7 +13032,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "EBGN523",
@@ -12507,7 +13049,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "EBGN525",
@@ -12535,7 +13080,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "EBGN527",
@@ -12634,7 +13182,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "EBGN536",
@@ -12681,7 +13234,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "EBGN540",
@@ -12695,7 +13251,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "EBGN541",
@@ -12795,7 +13354,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EBGN555",
@@ -12851,7 +13414,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "EBGN563",
@@ -12907,7 +13475,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "EBGN568",
@@ -13011,7 +13582,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "EBGN576",
@@ -13025,7 +13599,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "EBGN577",
@@ -13039,7 +13616,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "EBGN578",
@@ -13123,7 +13703,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "EBGN594",
@@ -13137,7 +13720,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "EBGN598",
@@ -13151,7 +13737,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "EBGN599",
@@ -13165,7 +13756,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "EBGN610",
@@ -13216,7 +13812,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "EBGN645",
@@ -13233,7 +13832,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "EBGN655",
@@ -13319,7 +13921,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "EBGN699",
@@ -13333,7 +13940,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "EBGN707",
@@ -13347,7 +13959,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/econ/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "EDNS151",
@@ -13361,7 +13978,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "EDNS155",
@@ -13389,7 +14011,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS157",
@@ -13403,7 +14029,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS198",
@@ -13417,7 +14047,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS199",
@@ -13431,7 +14065,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS200",
@@ -13583,7 +14221,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS299",
@@ -13597,7 +14239,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS301",
@@ -13611,7 +14257,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS310",
@@ -13710,7 +14360,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS399",
@@ -13724,7 +14378,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS401",
@@ -13738,7 +14396,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS430",
@@ -13945,7 +14607,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS499",
@@ -13959,7 +14625,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EDNS501",
@@ -14111,7 +14781,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "EDNS590",
@@ -14125,7 +14800,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "EDNS597",
@@ -14153,7 +14831,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/engdesign/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "EDNS599",
@@ -14685,7 +15368,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/electeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "EENG398",
@@ -16286,7 +16973,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/energy/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "ENGY503",
@@ -16382,7 +17072,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/energy/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "ENGY693",
@@ -16503,7 +17196,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEGN198",
@@ -16517,7 +17215,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEGN199",
@@ -16531,7 +17233,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEGN203",
@@ -16617,7 +17323,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEGN299",
@@ -16631,7 +17341,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEGN307",
@@ -16780,7 +17494,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEGN342",
@@ -16828,7 +17547,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEGN399",
@@ -16842,7 +17565,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEGN401",
@@ -16928,7 +17655,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEGN438",
@@ -17300,7 +18032,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEGN499",
@@ -17314,7 +18050,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEGN501",
@@ -17371,7 +18111,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "GEGN504",
@@ -17385,7 +18129,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "GEGN508",
@@ -17431,7 +18179,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEGN520",
@@ -17474,7 +18225,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEGN530",
@@ -17491,7 +18245,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEGN532",
@@ -17535,7 +18292,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEGN542",
@@ -17601,7 +18361,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEGN566",
@@ -17618,7 +18381,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEGN568",
@@ -17666,7 +18432,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEGN571",
@@ -17722,7 +18491,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEGN573",
@@ -17764,7 +18536,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEGN579",
@@ -17778,7 +18554,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEGN580",
@@ -17810,6 +18589,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
    },
+   "terms_offered": [
+    "fall"
+   ],
    "equivalent_with": [
     "GEGN481"
    ]
@@ -17843,7 +18625,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEGN584",
@@ -17874,7 +18659,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEGN585L",
@@ -17920,7 +18708,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "GEGN587",
@@ -17934,7 +18726,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEGN588",
@@ -17986,7 +18781,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEGN590",
@@ -18028,7 +18828,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEGN599",
@@ -18042,7 +18847,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEGN669",
@@ -18059,7 +18869,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEGN670",
@@ -18073,7 +18887,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEGN671",
@@ -18107,7 +18925,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEGN672",
@@ -18155,7 +18976,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEGN681",
@@ -18190,7 +19014,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEGN682",
@@ -18207,7 +19034,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEGN683",
@@ -18237,7 +19067,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEGN698",
@@ -18251,7 +19084,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEGN699",
@@ -18265,7 +19103,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEGN707",
@@ -18279,7 +19122,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geoleng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEGX571",
@@ -18293,7 +19141,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geochmex/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOC407",
@@ -18310,7 +19161,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/oceanography/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOC408",
@@ -18324,7 +19178,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/oceanography/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOL102",
@@ -18355,7 +19212,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEOL199",
@@ -18369,7 +19230,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEOL298",
@@ -18383,7 +19248,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEOL299",
@@ -18604,7 +19473,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEOL399",
@@ -18618,7 +19491,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEOL410",
@@ -18734,7 +19611,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEOL499",
@@ -18748,7 +19629,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEOL501",
@@ -18774,7 +19659,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL502",
@@ -18813,7 +19701,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL503",
@@ -18830,7 +19721,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOL504",
@@ -18882,7 +19776,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL508",
@@ -18951,7 +19848,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL513",
@@ -19022,7 +19922,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GEOL518",
@@ -19052,7 +19956,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOL519",
@@ -19066,7 +19973,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEOL520",
@@ -19097,7 +20009,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "summer"
+   ]
   },
   {
    "code": "GEOL522",
@@ -19141,7 +20057,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "offered_years": "even"
   },
   {
    "code": "GEOL523",
@@ -19158,7 +20075,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL524",
@@ -19172,7 +20092,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL525",
@@ -19246,7 +20169,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "offered_years": "even"
   },
   {
    "code": "GEOL529",
@@ -19317,7 +20241,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOL550",
@@ -19334,7 +20261,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL551",
@@ -19438,7 +20368,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL556",
@@ -19520,7 +20453,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOL565",
@@ -19537,7 +20473,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOL570",
@@ -19563,7 +20502,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOL575",
@@ -19580,7 +20522,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEOL585",
@@ -19594,7 +20541,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL597",
@@ -19622,7 +20572,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEOL598LA",
@@ -19664,7 +20619,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEOL601",
@@ -19681,7 +20641,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOL608",
@@ -19695,7 +20658,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL609",
@@ -19712,7 +20678,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL610",
@@ -19785,7 +20754,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL617",
@@ -19811,7 +20783,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL621",
@@ -19846,7 +20821,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOL624",
@@ -19872,7 +20850,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL628",
@@ -19898,7 +20879,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GEOL642",
@@ -19915,7 +20899,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "summer"
+   ]
   },
   {
    "code": "GEOL643",
@@ -19932,7 +20919,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEOL645",
@@ -19946,7 +20938,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEOL653",
@@ -19963,7 +20960,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GEOL660",
@@ -19978,6 +20978,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
    },
+   "terms_offered": [
+    "spring"
+   ],
    "equivalent_with": [
     "PEGN660"
    ]
@@ -19994,7 +20997,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEOL699",
@@ -20008,7 +21016,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GEOL707",
@@ -20022,7 +21035,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geology/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GOGN501",
@@ -20164,7 +21182,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GPGN199",
@@ -20178,7 +21200,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GPGN228",
@@ -20252,7 +21278,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GPGN299",
@@ -20266,7 +21296,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GPGN318",
@@ -20354,7 +21388,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GPGN399",
@@ -20368,7 +21406,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GPGN404",
@@ -20684,7 +21726,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GPGN499",
@@ -20698,7 +21744,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GPGN503",
@@ -20712,7 +21762,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "GPGN509",
@@ -20797,7 +21851,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GPGN530",
@@ -20811,7 +21868,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GPGN533",
@@ -20825,7 +21885,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GPGN536",
@@ -20936,7 +21999,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GPGN553",
@@ -20953,7 +22019,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "GPGN555",
@@ -20968,6 +22038,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
    },
+   "terms_offered": [
+    "fall"
+   ],
    "equivalent_with": [
     "GPGN455"
    ]
@@ -21054,7 +22127,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GPGN573",
@@ -21085,7 +22161,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GPGN577",
@@ -21099,7 +22178,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "GPGN581",
@@ -21113,7 +22195,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "GPGN583",
@@ -21181,7 +22267,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GPGN599",
@@ -21195,7 +22286,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GPGN651",
@@ -21235,7 +22331,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "GPGN698",
@@ -21249,7 +22348,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GPGN699",
@@ -21263,7 +22367,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "GPGN707",
@@ -21277,7 +22386,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/geophyseng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "HASS100",
@@ -21369,7 +22483,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "HASS199",
@@ -21383,7 +22501,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "HASS1XX",
@@ -23292,7 +24414,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "HASS4XX",
@@ -23348,7 +24474,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "HASS526",
@@ -23390,7 +24521,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "HASS541",
@@ -23491,7 +24627,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "HASS586",
@@ -23533,7 +24672,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "HASS590",
@@ -23547,7 +24689,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "HASS591",
@@ -23575,7 +24720,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "HASS598",
@@ -23589,7 +24737,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "HASS599",
@@ -23603,7 +24756,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "HASS601",
@@ -23634,7 +24792,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "HASS699",
@@ -23648,7 +24811,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "HASS707",
@@ -23662,7 +24830,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/humanities/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "HNRS105",
@@ -23677,6 +24850,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/honors/"
    },
+   "terms_offered": [
+    "fall"
+   ],
    "equivalent_with": [
     "HASS100"
    ]
@@ -24015,7 +25191,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/honors/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "HNRS425",
@@ -24145,7 +25325,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/honors/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "HNRS496",
@@ -24215,7 +25398,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/communications/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LICM298",
@@ -24229,7 +25416,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/communications/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LICM501",
@@ -24285,7 +25476,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/foreignlang/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "LIFL123",
@@ -24344,7 +25538,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/foreignlang/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIFL199",
@@ -24358,7 +25556,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/foreignlang/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIFL1XX",
@@ -24400,7 +25602,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/foreignlang/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIFL299",
@@ -24414,7 +25620,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/foreignlang/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIFL2XX",
@@ -24442,7 +25652,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/foreignlang/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIFL399",
@@ -24456,7 +25670,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/foreignlang/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIFL3XX",
@@ -24484,7 +25702,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/foreignlang/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIFL499",
@@ -24498,7 +25720,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/foreignlang/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIMU101",
@@ -24526,7 +25752,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "LIMU111",
@@ -24568,7 +25799,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "LIMU189",
@@ -24582,7 +25818,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIMU198",
@@ -24596,7 +25836,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIMU199",
@@ -24610,7 +25854,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIMU201",
@@ -24638,7 +25886,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "LIMU211",
@@ -24680,7 +25931,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIMU299",
@@ -24694,7 +25949,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIMU301",
@@ -24722,7 +25981,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "LIMU311",
@@ -24764,7 +26026,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIMU399",
@@ -24778,7 +26044,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIMU401",
@@ -24792,7 +26062,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "LIMU402",
@@ -24806,7 +26079,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "LIMU411",
@@ -24890,7 +26166,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "LIMU499",
@@ -24904,7 +26184,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/music/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MAED262",
@@ -25192,7 +26476,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MATH199",
@@ -25206,7 +26494,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MATH1XX",
@@ -25395,7 +26687,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MATH299",
@@ -25409,7 +26705,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MATH300",
@@ -25702,7 +27002,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MATH399",
@@ -25716,7 +27020,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MATH408",
@@ -26269,7 +27577,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MATH499",
@@ -26283,7 +27595,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MATH500",
@@ -26309,7 +27625,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MATH501",
@@ -26335,7 +27654,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH503",
@@ -26349,7 +27671,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH506",
@@ -26366,7 +27691,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH510",
@@ -26414,7 +27742,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MATH514",
@@ -26428,7 +27760,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH515",
@@ -26442,7 +27777,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH530",
@@ -26459,7 +27797,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MATH531",
@@ -26473,7 +27815,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH532",
@@ -26499,7 +27844,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "offered_years": "even"
   },
   {
    "code": "MATH533",
@@ -26539,7 +27885,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MATH535",
@@ -26565,7 +27914,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH536",
@@ -26591,7 +27943,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MATH537",
@@ -26605,7 +27961,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MATH538",
@@ -26619,7 +27978,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH539",
@@ -26645,7 +28007,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MATH540",
@@ -26746,7 +28112,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MATH551",
@@ -26772,7 +28141,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH552",
@@ -26824,7 +28196,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "offered_years": "even"
   },
   {
    "code": "MATH559",
@@ -26842,6 +28215,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
    },
+   "terms_offered": [
+    "fall"
+   ],
    "equivalent_with": [
     "MATH459"
    ]
@@ -26920,7 +28296,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH572",
@@ -26937,7 +28316,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH582",
@@ -26981,7 +28363,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH588",
@@ -27009,7 +28394,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MATH598",
@@ -27023,7 +28411,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MATH599",
@@ -27037,7 +28430,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MATH691",
@@ -27054,7 +28452,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MATH692",
@@ -27071,7 +28472,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MATH693",
@@ -27088,7 +28492,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MATH698",
@@ -27102,7 +28510,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MATH699",
@@ -27116,7 +28529,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MATH707",
@@ -27130,7 +28548,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/math/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MEGN200",
@@ -27273,7 +28696,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/mecheng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MEGN299",
@@ -27287,7 +28714,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/mecheng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MEGN300",
@@ -27420,7 +28851,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/mecheng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MEGN351",
@@ -27524,7 +28960,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/mecheng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MEGN399",
@@ -27538,7 +28978,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/mecheng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MEGN412",
@@ -28229,7 +29673,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/mecheng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MEGN499",
@@ -28775,7 +30223,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/mecheng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MEGN567",
@@ -28949,6 +30400,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/mecheng/"
    },
+   "terms_offered": [
+    "fall"
+   ],
    "equivalent_with": [
     "MEGN488"
    ]
@@ -29058,7 +30512,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/mecheng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MEGN699",
@@ -29072,7 +30531,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/mecheng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MEGN707",
@@ -29100,7 +30564,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MLGN502",
@@ -29140,7 +30607,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MLGN510",
@@ -29174,7 +30644,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MLGN515",
@@ -29222,7 +30695,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MLGN516",
@@ -29261,7 +30737,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MLGN517",
@@ -29319,7 +30798,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MLGN530",
@@ -29388,7 +30870,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MLGN535",
@@ -29403,6 +30888,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
    },
+   "terms_offered": [
+    "spring"
+   ],
    "equivalent_with": [
     "CBEN435",
     "CBEN535",
@@ -29425,7 +30913,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MLGN544",
@@ -29456,7 +30947,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MLGN563",
@@ -29482,7 +30976,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MLGN565",
@@ -29508,7 +31005,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MLGN569",
@@ -29526,6 +31027,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
    },
+   "terms_offered": [
+    "spring"
+   ],
    "equivalent_with": [
     "CBEN569",
     "MEGN569",
@@ -29556,7 +31060,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MLGN572",
@@ -29590,7 +31097,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MLGN591",
@@ -29669,7 +31179,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MLGN599",
@@ -29683,7 +31198,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MLGN607",
@@ -29718,7 +31238,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MLGN698",
@@ -29732,7 +31255,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MLGN699",
@@ -29746,7 +31274,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MLGN707",
@@ -29760,7 +31293,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/materialsci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MNGN198",
@@ -29788,7 +31326,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN203",
@@ -29880,7 +31422,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN298",
@@ -29894,7 +31440,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN299",
@@ -29908,7 +31458,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN301",
@@ -30305,7 +31859,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MNGN335",
@@ -30336,7 +31893,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MNGN350",
@@ -30367,7 +31929,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN399",
@@ -30381,7 +31947,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN404",
@@ -30407,7 +31977,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MNGN405",
@@ -30450,7 +32023,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "offered_years": "odd"
   },
   {
    "code": "MNGN407",
@@ -30708,7 +32282,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MNGN428",
@@ -31024,7 +32601,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MNGN460",
@@ -31116,7 +32696,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MNGN482",
@@ -31176,7 +32759,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN499",
@@ -31190,7 +32777,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN501",
@@ -31207,7 +32798,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MNGN502",
@@ -31235,7 +32830,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN504",
@@ -31299,7 +32898,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MNGN506",
@@ -31313,7 +32915,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "offered_years": "odd"
   },
   {
    "code": "MNGN507",
@@ -31330,7 +32933,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MNGN508",
@@ -31348,6 +32955,11 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
    },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ],
    "equivalent_with": [
     "MNGN418"
    ]
@@ -31367,7 +32979,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MNGN510",
@@ -31410,7 +33025,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN512",
@@ -31444,7 +33063,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MNGN515",
@@ -31474,7 +33097,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "offered_years": "odd"
   },
   {
    "code": "MNGN516",
@@ -31508,7 +33132,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MNGN518",
@@ -31534,7 +33161,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "offered_years": "odd"
   },
   {
    "code": "MNGN519",
@@ -31564,7 +33192,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MNGN520",
@@ -31581,7 +33213,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MNGN521",
@@ -31629,7 +33265,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN524",
@@ -31657,7 +33297,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MNGN526",
@@ -31674,7 +33318,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MNGN527",
@@ -31700,7 +33348,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MNGN528",
@@ -31726,7 +33377,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MNGN529",
@@ -31740,7 +33395,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MNGN530",
@@ -31757,7 +33415,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MNGN531",
@@ -31862,7 +33523,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "offered_years": "even"
   },
   {
    "code": "MNGN537",
@@ -31896,7 +33558,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MNGN539",
@@ -31910,7 +33575,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MNGN540",
@@ -31924,7 +33593,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN541",
@@ -32052,7 +33725,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MNGN550",
@@ -32069,7 +33746,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MNGN551",
@@ -32100,7 +33781,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MNGN553",
@@ -32169,6 +33853,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
    },
+   "terms_offered": [
+    "fall"
+   ],
    "equivalent_with": [
     "CEEN556"
    ]
@@ -32304,7 +33991,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MNGN566",
@@ -32332,7 +34022,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MNGN570",
@@ -32346,7 +34039,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MNGN571",
@@ -32360,7 +34056,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MNGN572A",
@@ -32425,7 +34124,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MNGN581",
@@ -32489,7 +34191,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MNGN590",
@@ -32506,7 +34212,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MNGN598",
@@ -32520,7 +34230,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MNGN599",
@@ -32534,7 +34249,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MNGN625",
@@ -32548,7 +34268,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN631",
@@ -32576,7 +34300,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MNGN699",
@@ -32590,7 +34319,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MNGN700",
@@ -32604,7 +34338,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MNGN707",
@@ -32618,7 +34356,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/miningeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MSGN103",
@@ -32632,7 +34375,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MSGN104",
@@ -32646,7 +34392,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MSGN198",
@@ -32660,7 +34409,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MSGN199",
@@ -32674,7 +34427,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MSGN203",
@@ -32688,7 +34445,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MSGN204",
@@ -32702,7 +34462,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MSGN298",
@@ -32716,7 +34479,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MSGN299",
@@ -32730,7 +34497,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MSGN301",
@@ -32744,7 +34515,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MSGN302",
@@ -32758,7 +34532,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MSGN303",
@@ -32772,7 +34549,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MSGN304",
@@ -32786,7 +34566,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MSGN398",
@@ -32800,7 +34583,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MSGN399",
@@ -32814,7 +34601,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MSGN401",
@@ -32828,7 +34619,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MSGN402",
@@ -32842,7 +34636,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MSGN403",
@@ -32856,7 +34653,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MSGN404",
@@ -32870,7 +34670,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MSGN498",
@@ -32884,7 +34687,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MSGN499",
@@ -32898,7 +34705,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MSGN599",
@@ -32912,7 +34723,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/militarysci/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN198",
@@ -32926,7 +34742,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN199",
@@ -32943,7 +34764,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN202",
@@ -33111,7 +34937,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN299",
@@ -33128,7 +34959,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN300",
@@ -33527,7 +35363,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN399",
@@ -33544,7 +35385,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN403",
@@ -33632,7 +35478,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MTGN430",
@@ -34203,7 +36052,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MTGN475",
@@ -34271,7 +36123,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "summer"
+   ]
   },
   {
    "code": "MTGN498",
@@ -34285,7 +36140,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN498LA",
@@ -34344,7 +36204,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN501",
@@ -34358,7 +36223,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "MTGN505",
@@ -34418,7 +36287,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MTGN512",
@@ -34435,7 +36307,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MTGN519",
@@ -34463,7 +36338,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MTGN525",
@@ -34494,7 +36373,8 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "offered_years": "odd"
   },
   {
    "code": "MTGN527",
@@ -34520,7 +36400,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MTGN528",
@@ -34554,7 +36437,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MTGN530",
@@ -34580,7 +36466,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MTGN531",
@@ -34597,7 +36487,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MTGN532",
@@ -34642,7 +36535,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MTGN536",
@@ -34670,7 +36566,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MTGN538",
@@ -34684,7 +36584,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MTGN539",
@@ -34698,7 +36602,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MTGN540",
@@ -34727,6 +36635,10 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
    },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "odd",
    "equivalent_with": [
     "MEGN511"
    ]
@@ -34760,7 +36672,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MTGN549",
@@ -34774,7 +36690,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MTGN551",
@@ -34791,7 +36710,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MTGN553",
@@ -34808,7 +36731,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MTGN555",
@@ -34822,7 +36749,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "MTGN556",
@@ -34836,7 +36766,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MTGN556L",
@@ -34867,7 +36801,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MTGN560",
@@ -34881,7 +36819,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MTGN564",
@@ -34898,7 +36840,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MTGN565",
@@ -34924,7 +36869,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MTGN569",
@@ -34939,6 +36888,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
    },
+   "terms_offered": [
+    "fall"
+   ],
    "equivalent_with": [
     "CBEN569",
     "MEGN569",
@@ -35000,7 +36952,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "MTGN575",
@@ -35028,7 +36983,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "MTGN593",
@@ -35045,7 +37004,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "MTGN598",
@@ -35062,7 +37025,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN598LA",
@@ -35090,7 +37058,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN605",
@@ -35210,7 +37183,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN699",
@@ -35224,7 +37202,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN700",
@@ -35238,7 +37221,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "MTGN707",
@@ -35252,7 +37240,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/meteng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "NUGN505",
@@ -35266,7 +37259,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/nucleareng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "NUGN506",
@@ -35280,7 +37277,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/nucleareng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "NUGN507",
@@ -35378,7 +37378,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/nucleareng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "NUGN560",
@@ -35480,7 +37483,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/nucleareng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "NUGN598",
@@ -35494,7 +37500,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/nucleareng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "NUGN599",
@@ -35508,7 +37519,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/nucleareng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "NUGN698",
@@ -35522,7 +37538,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/nucleareng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "NUGN699",
@@ -35536,7 +37557,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/nucleareng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "NUGN707",
@@ -35550,7 +37576,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/nucleareng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "ORWE481",
@@ -35606,7 +37637,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/orwe/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "ORWE585",
@@ -35620,7 +37654,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/orwe/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "ORWE586",
@@ -35634,7 +37671,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/orwe/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "ORWE587",
@@ -35648,7 +37688,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/orwe/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "ORWE588",
@@ -35662,7 +37705,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/orwe/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "ORWE598",
@@ -35758,7 +37804,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/orwe/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "ORWE688",
@@ -35775,7 +37824,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/orwe/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "PAGN101",
@@ -35999,7 +38051,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physact/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PAGN1XX",
@@ -36503,7 +38559,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physact/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PAGN2XX",
@@ -36545,7 +38605,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physact/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PEGN198",
@@ -36559,7 +38623,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PEGN199",
@@ -36573,7 +38641,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PEGN201",
@@ -36641,7 +38713,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PEGN299",
@@ -36655,7 +38731,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PEGN305",
@@ -36829,7 +38909,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "PEGN350",
@@ -36900,7 +38985,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PEGN398LA",
@@ -36928,7 +39017,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PEGN411",
@@ -37415,7 +39508,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "PEGN482",
@@ -37477,7 +39573,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PEGN499",
@@ -37491,7 +39591,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PEGN501",
@@ -37548,7 +39652,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "PEGN504",
@@ -37562,7 +39670,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "PEGN505",
@@ -37752,7 +39864,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "PEGN524",
@@ -37784,6 +39899,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
    },
+   "terms_offered": [
+    "spring"
+   ],
    "equivalent_with": [
     "CEEN492",
     "CEEN592"
@@ -37827,7 +39945,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "PEGN551",
@@ -38057,7 +40178,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "PEGN598LA",
@@ -38085,7 +40211,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "PEGN601",
@@ -38213,6 +40344,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
    },
+   "terms_offered": [
+    "spring"
+   ],
    "equivalent_with": [
     "GEOL660"
    ]
@@ -38243,7 +40377,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "PEGN699",
@@ -38257,7 +40396,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "PEGN707",
@@ -38271,7 +40415,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/petroleumeng/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "PHGN100",
@@ -38314,7 +40463,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PHGN199",
@@ -38328,7 +40481,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PHGN1XX",
@@ -38402,7 +40559,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PHGN299",
@@ -38416,7 +40577,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PHGN300",
@@ -38655,7 +40820,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "PHGN341",
@@ -38785,7 +40955,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PHGN399",
@@ -38799,7 +40973,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PHGN401",
@@ -39369,7 +41547,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PHGN499",
@@ -39383,7 +41565,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "PHGN501",
@@ -39397,7 +41583,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "PHGN502",
@@ -39411,7 +41600,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "PHGN503",
@@ -39425,7 +41617,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "PHGN504",
@@ -39465,7 +41660,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "PHGN507",
@@ -39500,7 +41698,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "PHGN511",
@@ -39526,7 +41727,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "PHGN515",
@@ -39592,7 +41796,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "PHGN521",
@@ -39609,7 +41816,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "PHGN522",
@@ -39692,7 +41902,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "PHGN532",
@@ -39721,6 +41934,9 @@
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
    },
+   "terms_offered": [
+    "spring"
+   ],
    "equivalent_with": [
     "CBEN435",
     "CBEN535",
@@ -39752,7 +41968,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "PHGN545",
@@ -39908,7 +42127,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "PHGN599",
@@ -39922,7 +42146,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "PHGN601",
@@ -39936,7 +42165,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "PHGN602",
@@ -39950,7 +42182,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "PHGN608",
@@ -40065,7 +42300,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "PHGN699",
@@ -40079,7 +42319,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "PHGN707",
@@ -40093,7 +42338,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/physics/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "ROBO298",
@@ -40164,7 +42414,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/robotics/"
-   }
+   },
+   "terms_offered": [
+    "fall"
+   ]
   },
   {
    "code": "ROBO529",
@@ -40178,7 +42431,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/robotics/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "odd"
   },
   {
    "code": "ROBO533",
@@ -40328,7 +42585,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/robotics/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ],
+   "offered_years": "even"
   },
   {
    "code": "ROBO572",
@@ -40342,7 +42603,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/robotics/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "ROBO576",
@@ -40750,7 +43014,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/spaceresources/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "SPRS502",
@@ -40767,7 +43035,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/spaceresources/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "SPRS503",
@@ -40798,7 +43070,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/spaceresources/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "SPRS505",
@@ -40815,7 +43091,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/spaceresources/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "SPRS506",
@@ -40832,7 +43112,10 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/spaceresources/"
-   }
+   },
+   "terms_offered": [
+    "spring"
+   ]
   },
   {
    "code": "SPRS507",
@@ -40849,7 +43132,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/spaceresources/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "SPRS508",
@@ -40970,7 +43257,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/spaceresources/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "SPRS599",
@@ -41004,7 +43296,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/spaceresources/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "SYGN398",
@@ -41018,7 +43315,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/systems/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "SYGN489A",
@@ -41046,7 +43348,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/systems/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "SYGN501",
@@ -41060,7 +43366,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/systems/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "SYGN502",
@@ -41088,7 +43398,11 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/systems/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring"
+   ]
   },
   {
    "code": "SYGN505",
@@ -41192,7 +43506,12 @@
    "catalog_year": "2026-2027",
    "source": {
     "url": "https://catalog.mines.edu/coursesaz/systems/"
-   }
+   },
+   "terms_offered": [
+    "fall",
+    "spring",
+    "summer"
+   ]
   },
   {
    "code": "SYGN599",

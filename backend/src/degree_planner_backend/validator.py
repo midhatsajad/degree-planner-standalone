@@ -45,6 +45,25 @@ def _course_number(code: str) -> int | None:
     return int(match.group()) if match else None
 
 
+_SEMESTER_SEASON_TERM = {"Fall": "fall", "Spring": "spring", "Summer": "summer"}
+
+
+def _semester_term_and_year(label: str) -> tuple[str | None, int | None]:
+    """A Semester.label is always "<Fall|Spring|Summer> <year>" (agent/request_models.py's
+    semester_labels); split it back out for BUG-045's term_not_offered check."""
+    season, _, year_text = label.partition(" ")
+    return _SEMESTER_SEASON_TERM.get(season), int(year_text) if year_text.isdigit() else None
+
+
+def _join_terms(terms: list[str]) -> str:
+    names = [t.capitalize() for t in terms]
+    if len(names) <= 1:
+        return names[0] if names else ""
+    if len(names) == 2:
+        return f"{names[0]} or {names[1]}"
+    return f"{names[0]}, {names[1]}, or {names[2]}"
+
+
 def _resolve(requirement: Requirement | None, satisfied_codes: set[str]) -> bool:
     if requirement is None:
         return True
@@ -340,6 +359,7 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
                 requirement = fetched.prerequisites
                 coreq = fetched.corequisites
             except NotFoundError:
+                fetched = None
                 requirement = None
                 coreq = None
 
@@ -396,6 +416,30 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
                     "have it.",
                     False,
                 )
+
+            # BUG-045: the catalog's (I)/(II)/(S) term marker and "even/odd years" phrasing, parsed
+            # onto the course by data/tools/build_courses_json.py. Both are None for most courses
+            # (the catalog does not say), which raises no flag either way.
+            if course.status == "planned" and fetched is not None:
+                season, year = _semester_term_and_year(semester.label)
+                if fetched.terms_offered and season is not None and season not in fetched.terms_offered:
+                    add_flag(
+                        "term_not_offered",
+                        "warning",
+                        course.course_id,
+                        f"{course.code} is usually offered in {_join_terms(fetched.terms_offered)}, but is "
+                        f"planned in {semester.label}. Confirm it is offered this term.",
+                        False,
+                    )
+                if fetched.offered_years and year is not None and (year % 2 == 0) != (fetched.offered_years == "even"):
+                    add_flag(
+                        "term_not_offered",
+                        "warning",
+                        course.course_id,
+                        f"{course.code} is offered in {fetched.offered_years} years only, but is planned in "
+                        f"{semester.label}. Confirm it is offered that year.",
+                        False,
+                    )
 
         satisfied_before |= with_equivalents({course.code for course in semester.courses})
 

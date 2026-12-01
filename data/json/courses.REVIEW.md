@@ -8,6 +8,8 @@ Regenerated every run; do not edit by hand. Rules: `data/CONFLICT-LOG.md`, secti
 - corequisites kept as one exception (free text): 19
 - courses with an equivalent: 84
 - courses with no description: 101
+- courses with offered_years parsed (BUG-045): 55
+- courses with terms_offered parsed (BUG-045): 610
 - courses written: 2137
 - credit ranges (upper bound used): 311
 - credit/repeat notes dropped from prerequisites: 153

@@ -87,7 +87,9 @@ def test_the_repository_examples_load() -> None:
     # Example 5 is private (gitignored), so it is checked only where the file exists.
     if (EXAMPLES_DIR / "private").is_dir() and any((EXAMPLES_DIR / "private").glob("*.json")):
         assert 5 in ids
-        assert next(e for e in examples if e.id == 5).needs_review == "Sammy"
+        # Example 5 no longer waits for a person's review (Samantha, 2026-11-29); it is judged
+        # by the validator, its also_must checks and the checker, like the others.
+        assert next(e for e in examples if e.id == 5).needs_review is None
 
 
 def test_flowchart_of_example_1_has_25_courses_and_needs_20() -> None:

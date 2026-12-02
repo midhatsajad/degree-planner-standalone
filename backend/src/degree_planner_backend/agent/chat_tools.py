@@ -20,7 +20,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-from degree_planner_backend import lookups
+from degree_planner_backend import lookups, validator
 from degree_planner_backend.agent import tools
 from degree_planner_backend.agent.chat_models import ChatRequest
 from degree_planner_backend.plan_models import Student
@@ -45,10 +45,10 @@ assert EXCEPTION_TYPE in OVERRIDABLE_FLAG_TYPES
 # Graduate Catalog). The validator flags a semester over its limit (BUG-026a); the chat tools also
 # report each semester's limit and room, worked out in code, so the model never adds credits itself.
 #
-# KEEP IN SYNC: semester_credit_limits below is a copy of the validator's rule in check_plan
-# (validator.py: combined_boundary_semester and the "per-term credit limit" loop). If either one
-# changes (the limits, who counts as graduate, or where a combined plan's graduate semesters
-# start), change the other too, or the room shown to the model will disagree with the validator's
+# KEEP IN SYNC: semester_credit_limits below copies the validator's limits and who counts as
+# graduate (validator.py: the "per-term credit limit" loop). Where a combined plan's graduate
+# semesters start is read from the validator's counts_toward, not copied (BUG-063). If the limits
+# or that rule change, change the other side too, or the room shown to the model will disagree with the validator's
 # semester_overload errors. test_chat_limits_match_the_validator in test_chat_tools.py checks
 # that they agree.
 CREDIT_LIMIT_UNDERGRADUATE = 18
@@ -63,29 +63,15 @@ def credit_limit(degree_level: str) -> int:
 
 
 def _combined_boundary_semester(
-    connection: sqlite3.Connection, student: Student, semester_codes: list[list[str]]
+    connection: sqlite3.Connection, student: Student, semesters: list[tuple[str, list[str]]]
 ) -> int | None:
-    """The last semester holding a course from a combined program's bachelor's part (the
-    validator's combined_boundary_semester): later semesters are graduate. None when the student
-    has no combined program or none of its bachelor's courses are planned. Copied from
-    validator.check_plan; see KEEP IN SYNC above."""
+    """The last semester holding a course that counts toward a combined program's bachelor's part
+    (the validator's combined_boundary_semester): later semesters are graduate. None when the
+    student has no combined program or no planned course counts toward its bachelor's part.
+    Read from the validator's own counts_toward rather than copied (see KEEP IN SYNC above): which
+    course counts toward which program is the validator's decision (BUG-063)."""
     year = student.catalog_year
-
-    def equivalents(code: str) -> list[str]:
-        try:
-            return list(lookups.get_course(connection, code, year).equivalent_with)
-        except lookups.NotFoundError:
-            return []
-
-    # Of equivalent courses only the first taken (completed, then by semester) counts (BUG-041),
-    # as in the validator's plan_codes.
-    taken_in_order = [c.code for c in student.completed_courses] + [code for codes in semester_codes for code in codes]
-    counted: set[str] = set()
-    for code in dict.fromkeys(taken_in_order):
-        if not any(other in counted for other in equivalents(code)):
-            counted.add(code)
-
-    boundary: int | None = None
+    bachelor_ids: set[str] = set()
     for program_id in student.programs:
         try:
             program = lookups.get_program(connection, program_id, year)
@@ -93,41 +79,41 @@ def _combined_boundary_semester(
             # The validator's fallback to another catalog year is only for minors, ASIs and
             # certificates, which never combine programs, so skipping is the same here.
             continue
-        if not program.combines:
-            continue
-        components = []
         for component_id in program.combines:
             try:
-                components.append(lookups.get_program(connection, component_id, year))
+                component = lookups.get_program(connection, component_id, year)
             except lookups.NotFoundError:
                 continue
-        bachelor = next((p for p in components if p.degree_level == "bachelor"), None)
-        if bachelor is None:
-            continue
-        bachelor_codes = {c for g in bachelor.requirement_groups for c in (g.courses or [])}
-        found = [
-            index
-            for index, codes in enumerate(semester_codes)
-            for code in codes
-            if code in bachelor_codes and code in counted
-        ]
-        if found:
-            boundary = max(found)
+            if component.degree_level == "bachelor":
+                bachelor_ids.add(component.program_id)
+    if not bachelor_ids:
+        return None
+
+    built = tools.build_plan(connection, tools.StudentContext(student=student, overrides=frozenset()), semesters)
+    checked = validator.check_plan(connection, built.validation_plan)
+    boundary: int | None = None
+    for index, semester in enumerate(checked.semesters):
+        if any(
+            entry.program_id in bachelor_ids
+            for course in semester.courses
+            for entry in checked.counts_toward.get(course.course_id, [])
+        ):
+            boundary = index
     return boundary
 
 
 def semester_credit_limits(
-    connection: sqlite3.Connection, student: Student, semester_codes: list[list[str]]
+    connection: sqlite3.Connection, student: Student, semesters: list[tuple[str, list[str]]]
 ) -> list[int]:
     """Each semester's credit limit, the same as the validator's (see KEEP IN SYNC above):
     graduate throughout for a master's/PhD student, graduate after the bachelor's part is done in a
-    combined program, undergraduate otherwise."""
+    combined program, undergraduate otherwise. semesters is (label, course codes) per semester."""
     if student.degree_level in _GRADUATE_LEVELS:
-        return [CREDIT_LIMIT_GRADUATE] * len(semester_codes)
-    boundary = _combined_boundary_semester(connection, student, semester_codes)
+        return [CREDIT_LIMIT_GRADUATE] * len(semesters)
+    boundary = _combined_boundary_semester(connection, student, semesters)
     return [
         CREDIT_LIMIT_GRADUATE if boundary is not None and index > boundary else CREDIT_LIMIT_UNDERGRADUATE
-        for index in range(len(semester_codes))
+        for index in range(len(semesters))
     ]
 
 
@@ -394,7 +380,9 @@ class ChatSession:
         if "error" in result:
             return result
         limits = semester_credit_limits(
-            self.connection, self.student, [list(semester.get("courses", [])) for semester in result["semesters"]]
+            self.connection,
+            self.student,
+            [(semester["label"], list(semester.get("courses", []))) for semester in result["semesters"]],
         )
         over = []
         for semester, completed, limit in zip(result["semesters"], self.completed_on_board, limits):

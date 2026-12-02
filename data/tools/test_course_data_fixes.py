@@ -54,3 +54,22 @@ def test_bug_048_course_substitution_form_is_listed():
         assert approver in form["requires"]
     assert "Registrar's Office" in form["notes"]
     assert "url" not in form
+
+
+def test_bug_062_mngn525_needs_math455():
+    # Catalog: "Prerequisite: MNGN321, EGGN320, or equivalent courses, MATH455." The CSVs had an empty
+    # prerequisites column (the text was only in the description, as "Prerequi site"), so MNGN525 had none.
+    assert course("MNGN525")["prerequisites"] == {
+        "type": "AND",
+        "of": [
+            {
+                "type": "OR",
+                "of": [
+                    {"type": "course", "code": "MNGN321"},
+                    {"type": "course", "code": "EGGN320"},
+                    {"type": "exception", "label": "equivalent course"},
+                ],
+            },
+            {"type": "course", "code": "MATH455"},
+        ],
+    }

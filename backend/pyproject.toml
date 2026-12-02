@@ -17,6 +17,7 @@ load-data = "degree_planner_backend.data_loader:main"
 try-agent = "degree_planner_backend.agent.try_agent:main"
 try-chat = "degree_planner_backend.agent.try_chat:main"
 eval-examples = "degree_planner_backend.agent.eval_examples:main"
+eval-chat = "degree_planner_backend.agent.eval_chat:main"
 
 [dependency-groups]
 dev = [

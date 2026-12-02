@@ -5,7 +5,15 @@ from __future__ import annotations
 
 import pytest
 
-from degree_planner_backend.agent.catalog_pdf_server import DATA_DIR, MAX_PAGES_PER_READ, TOOL_NAMES, PdfLibrary
+from degree_planner_backend.agent.catalog_pdf_server import (
+    DATA_DIR,
+    MAX_PAGES_PER_READ,
+    TOOL_NAMES,
+    PdfLibrary,
+    call_offered,
+    main,
+    offered_tools,
+)
 
 CS = "Undergraduate Programs/Computer Science/Computer Science.pdf"
 
@@ -88,3 +96,29 @@ def test_quote_in_a_course_row(library: PdfLibrary) -> None:
     assert library.quote_on_page("csv:mines-courses.csv#CSCI210", "systems programming")
     assert not library.quote_on_page("csv:mines-courses.csv#CSCI210", "summer only")
     assert library.page_text("csv:mines-courses.csv#ZZZZ999") is None
+
+
+# --- offering only some tools (--tools; the baseline gets the PDF tools, not lookup_courses) ------------
+
+
+def test_all_tools_are_offered_by_default() -> None:
+    assert offered_tools() == TOOL_NAMES
+
+
+def test_a_tool_left_out_cannot_be_called(library: PdfLibrary) -> None:
+    offered = offered_tools(["list_pdfs", "search_pdfs", "read_pdf_pages"])
+    refused = call_offered(library, offered, "lookup_courses", {"codes": ["CSCI128"]})
+    assert "error" in refused and "lookup_courses" in refused["error"]
+    assert "courses" not in refused
+    assert "matches" in call_offered(library, offered, "search_pdfs", {"query": "CSCI370", "path": CS})
+
+
+@pytest.mark.parametrize("names", [["lookup_course"], [], ["list_pdfs", "check_plan"]])
+def test_unknown_or_no_tools_are_refused(names: list[str]) -> None:
+    with pytest.raises(ValueError, match="--tools"):
+        offered_tools(names)
+
+
+def test_main_refuses_an_unknown_tool_before_serving() -> None:
+    with pytest.raises(ValueError, match="--tools"):
+        main(["--tools", "list_pdfs,read_database"])

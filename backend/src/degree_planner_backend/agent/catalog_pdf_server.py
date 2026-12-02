@@ -11,7 +11,9 @@ mistakes in our parsing of them.)
 
     python -m degree_planner_backend.agent.catalog_pdf_server --root ../data
 
-Tools: list_pdfs, search_pdfs, read_pdf_pages, lookup_courses. Each PDF page is cited as
+Tools: list_pdfs, search_pdfs, read_pdf_pages, lookup_courses. --tools offers only some of them (the
+baseline, baseline.py, gets the three PDF tools and not lookup_courses); a tool left out is neither
+listed nor callable. Each PDF page is cited as
 pdf:<path>#page=<n>, where <path> is relative to the root, for example
 pdf:Undergraduate Programs/Computer Science/Computer Science.pdf#page=2; a course row as
 csv:<file>#<code>, for example csv:mines-courses.csv#HASS202. Only stderr is used for
@@ -266,15 +268,35 @@ def _squash_index(flat: str, squashed_prefix: str) -> int:
     return 0
 
 
-def build_server(library: PdfLibrary) -> Server:
+def offered_tools(names: Any = None) -> tuple[str, ...]:
+    """The tools this server offers: all of them, or only the names given (each must be a real tool)."""
+    if names is None:
+        return TOOL_NAMES
+    wanted = tuple(dict.fromkeys(names))
+    unknown = [n for n in wanted if n not in TOOL_NAMES]
+    if unknown or not wanted:
+        raise ValueError(f"--tools must name some of {', '.join(TOOL_NAMES)}; got {', '.join(unknown) or 'none'}")
+    return wanted
+
+
+def call_offered(library: PdfLibrary, offered: tuple[str, ...], name: str, args: Any) -> dict[str, Any]:
+    """library.call, refusing a tool this server does not offer."""
+    if name not in offered:
+        return {"error": f"there is no tool named {name!r}; the tools are {', '.join(offered)}."}
+    return library.call(name, args)
+
+
+def build_server(library: PdfLibrary, tools: Any = None) -> Server:
+    offered = offered_tools(tools)
+
     async def list_tools(_context: Any, _params: Any) -> types.ListToolsResult:
         return types.ListToolsResult(tools=[
             types.Tool(name=t["name"], description=t["description"], inputSchema=t["input_schema"])
-            for t in TOOL_DEFINITIONS
+            for t in TOOL_DEFINITIONS if t["name"] in offered
         ])
 
     async def call_tool(_context: Any, params: types.CallToolRequestParams) -> types.CallToolResult:
-        result = library.call(params.name, params.arguments if params.arguments is not None else {})
+        result = call_offered(library, offered, params.name, params.arguments if params.arguments is not None else {})
         return types.CallToolResult(content=[types.TextContent(text=json.dumps(result))], isError="error" in result)
 
     return Server(SERVER_NAME, on_list_tools=list_tools, on_call_tool=call_tool)
@@ -288,9 +310,12 @@ async def _serve(server: Server) -> None:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="MCP server with the Mines catalog PDFs, read-only")
     parser.add_argument("--root", type=Path, default=DATA_DIR)
+    parser.add_argument("--tools", help="comma-separated tools to offer (default: all)")
     args = parser.parse_args(argv)
+    tools = None if args.tools is None else [t.strip() for t in args.tools.split(",") if t.strip()]
+    offered = offered_tools(tools)  # fails here, before serving, on an unknown name
     logging.basicConfig(level=logging.INFO, stream=sys.stderr)
-    asyncio.run(_serve(build_server(PdfLibrary(args.root))))
+    asyncio.run(_serve(build_server(PdfLibrary(args.root), offered)))
 
 
 if __name__ == "__main__":

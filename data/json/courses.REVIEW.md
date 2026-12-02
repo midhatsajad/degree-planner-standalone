@@ -21,7 +21,7 @@ Regenerated every run; do not edit by hand. Rules: `data/CONFLICT-LOG.md`, secti
 - prerequisites kept as one exception (free text): 224
 - prerequisites partly free text (mixed): 8
 - prerequisites with a grade minimum (grade dropped): 67
-- references to codes not in the catalog: 75
+- references to codes not in the catalog: 76
 - unknown references turned into an overridable exception: 20
 
 ## Prerequisites that are free text, whole or in part (free text becomes an exception the student can override) (232)
@@ -281,7 +281,7 @@ Regenerated every run; do not edit by hand. Rules: `data/CONFLICT-LOG.md`, secti
 - SCED564: Completed/concurrent 3 credits of SCED 562; completed/concurrent with SCED 515 or SCED 545
 - SCED565: Completed/concurrent with SCED 333, SCED 363, SCED 515, and SCED 545
 
-## Prerequisite/corequisite codes that are not courses in the catalog CSVs (typos or retired courses) (75)
+## Prerequisite/corequisite codes that are not courses in the catalog CSVs (typos or retired courses) (76)
 
 - CBEN305 -> CBEN404
 - CSCI406 -> MATH358
@@ -337,6 +337,7 @@ Regenerated every run; do not edit by hand. Rules: `data/CONFLICT-LOG.md`, secti
 - MNGN504 -> MTGN321
 - MNGN504 -> GEGN462
 - MNGN505 -> MN321
+- MNGN525 -> EGGN320
 - MNGN527 -> ESGN500
 - MNGN527 -> ESGN504
 - MNGN528 -> GEGN405

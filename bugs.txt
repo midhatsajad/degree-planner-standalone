@@ -1367,7 +1367,7 @@ BUG-044  A combined-program undergraduate can be planned into 700-level
 
 BUG-045  Terms offered are not in the course data (summer only, spring
          only, even years)
-  Status:    Open
+  Status:    Fixed
   Owner:     Abdallah Salhi (course data converter); Midhat Sajad (data
              format, validator)
   Where:     data/tools/build_courses_json.py; data/json/courses.json (no
@@ -1389,6 +1389,32 @@ BUG-045  Terms offered are not in the course data (summer only, spring
              field such as "terms": ["spring"], "years": "even"; the
              validator warns on a mismatch. Until then the eval's checker
              only flags these (checker.py FLAGGED_TOPICS)
+  Fixed in:  data/tools/build_courses_json.py: new terms_and_years() reads
+             the catalog's leading (I)/(II)/(S) marker (including the
+             "equivalent with ..." and "(I, II, S)" shapes) into
+             terms_offered (610 courses) and explicit "even/odd years"
+             phrasing into offered_years (55 courses); ambiguous phrasing
+             with no stated parity ("every other year", "alternate years",
+             "every two years", 49 courses) is left unset on purpose, since
+             the text alone cannot say which years those are
+             (data/CONFLICT-LOG.md). Course gained the two optional fields
+             (models.py, docs/data-format.md). validator.py's per-course
+             loop now raises a new, overridable term_not_offered warning
+             when a planned course's term or year parity does not match
+             (plan_models.py, docs/plan-format.md); never raised for a
+             course the catalog does not state a term for, or one already
+             completed. 3 summer-only field-session courses with no (S)
+             marker (MNGN308, CEEN330, CHGN490) are left unparsed here on
+             purpose: they are already covered by the existing
+             summer-courses.json/summer_course mechanism (2026-11-26), so a
+             second check for the same three would be redundant. 16 new
+             converter tests, 8 new validator tests; 1210 backend tests, 59
+             data-tools tests passing; load-data still reports 0 errors
+             (2137/164/13). Confirmed against the bug's own real-data
+             repro: CSCI562 in Fall 2029 and MNGN536 in Spring 2031 (odd)
+             both now flag, MNGN536 in Spring 2030 (even) does not. Touches
+             Abdallah's converter (data/tools/build_courses_json.py),
+             additive; flag to him before merging.
 
 BUG-046  A lone surrogate in a request body gives 500 instead of 422 (all
          JSON endpoints)
@@ -1813,7 +1839,7 @@ BUG-055  Equivalent courses the catalog states and ones the team only
 
 BUG-056  courses.REVIEW.md's free-text prerequisite list shows the previous
          course's prerequisite text, not the course's own
-  Status:    Open
+  Status:    Fixed
   Owner:     Abdallah Salhi (course data converter: data/tools/
              build_courses_json.py)
   Where:     data/tools/build_courses_json.py, build(), lines 313-314;
@@ -1990,7 +2016,50 @@ BUG-060  A combined program's two components can double-count any course
              under cs-bs-ms-combined now flags "share 9.0 credits, over
              the 6.0-credit cap", where before it flagged nothing
 
-BUG-061  MNGN525 has no prerequisites in the data, so plans can schedule
+BUG-061  A valid combined plan is flagged for double counting, because free
+         electives claim the master's courses first
+  Status:    Fixed
+  Owner:     Midhat Sajad (validator)
+  Where:     backend/src/degree_planner_backend/validator.py, the
+             choose_credits assignment (open groups take sorted(available))
+             and the double_counts_with check changed in BUG-060
+  Found:     2026-11-28 by Abdallah with Claude, testing BUG-060's fix
+  Steps:     check_plan for cs-bs-ms-combined with one semester holding
+             CSCI561, CSCI564, CSCI562, CSCI565, CSCI568, CSCI572, CSCI575,
+             CSCI576, CSCI700 (the M.S.), CSCI403, CSCI404, CSCI410, CSCI413,
+             CSCI421, CSCI422 (B.S. CS electives) and MATH310, MATH324,
+             MATH431, MATH454, MATH455, PHGN300, PHGN311 (undergraduate
+             courses, enough for the 18 free elective credits)
+  Actual:    double_count_exceeded error: "share 18.0 credits, over the
+             6.0-credit cap". The free-electives group claims CSCI561-576
+             (they sort before MATH and PHGN), so they count toward both
+             programs although unshared courses could fill it
+  Expected:  no flag: the free electives can be filled by courses the M.S.
+             does not use, leaving no real overlap beyond the limit
+  Fix idea:  when filling a combined program's elective groups, take courses
+             the partner program does not use first, and share only as many
+             as needed, up to shared_credit_limit
+  Fixed in:  validator.py: an open (no-list) choose_credits group now sorts
+             its candidates by (contested, code) instead of just code, where
+             contested(code) is true only when a sibling requirement_program
+             in the same combined program is graduate-level and has its own
+             open elective group (so BUG-043's >=500 filter already narrows
+             its pool). This prefers courses no sibling's own open group
+             could ever use, falling back to contested ones only once the
+             uncontested pool runs out, so a genuine, unavoidable overlap
+             (e.g. too few uncontested courses to fill the group) still
+             raises double_count_exceeded as before. 1 new test
+             (test_check_plan_fills_free_electives_with_courses_the_partner_
+             program_cannot_use in test_validator.py, synthetic, deterministic
+             sort order); 1202 backend tests passing. Confirmed against the
+             real data: cs-bs-ms-combined with the plan from Steps above no
+             longer flags (free electives fills from MATH310/324/431/454/455,
+             PHGN300/311 instead of the CS graduate courses); a plan with no
+             such alternative (CSCI403-422 plus only CSCI561, CSCI562,
+             CSCI564 available for free electives) still correctly flags
+             "share 15.0 credits, over the 6.0-credit cap".
+
+BUG-062  MNGN525 has no prerequisites in the data, so plans can schedule
          it without MATH455
   Status:    Fixed
   Owner:     Midhat Sajad (graduate data: course entries); fixed by
@@ -2021,10 +2090,10 @@ BUG-061  MNGN525 has no prerequisites in the data, so plans can schedule
              courses.json; only MNGN525 changed. EGGN320 is a retired code
              (now listed in courses.REVIEW.md, 75 -> 76); the OR is met by
              MNGN321 or the equivalent-course exception. Covered by
-             test_bug_061_mngn525_needs_math455 in
+             test_bug_062_mngn525_needs_math455 in
              data/tools/test_course_data_fixes.py
 
-BUG-062  A combined program's bachelor's part fills its electives with
+BUG-063  A combined program's bachelor's part fills its electives with
          graduate courses first, and ends with the last course its lists
          name, so a valid BS+MS plan double-counts too much and has its
          700-level project flagged

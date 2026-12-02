@@ -55,6 +55,25 @@ def _combined_fill_tier(code: str, plan_codes: set[str], stand_in: dict[str, str
     return 1 if actual in declared_shared else 2
 
 
+_SEMESTER_SEASON_TERM = {"Fall": "fall", "Spring": "spring", "Summer": "summer"}
+
+
+def _semester_term_and_year(label: str) -> tuple[str | None, int | None]:
+    """A Semester.label is always "<Fall|Spring|Summer> <year>" (agent/request_models.py's
+    semester_labels); split it back out for BUG-045's term_not_offered check."""
+    season, _, year_text = label.partition(" ")
+    return _SEMESTER_SEASON_TERM.get(season), int(year_text) if year_text.isdigit() else None
+
+
+def _join_terms(terms: list[str]) -> str:
+    names = [t.capitalize() for t in terms]
+    if len(names) <= 1:
+        return names[0] if names else ""
+    if len(names) == 2:
+        return f"{names[0]} or {names[1]}"
+    return f"{names[0]}, {names[1]}, or {names[2]}"
+
+
 def _resolve(requirement: Requirement | None, satisfied_codes: set[str]) -> bool:
     if requirement is None:
         return True
@@ -350,6 +369,7 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
                 requirement = fetched.prerequisites
                 coreq = fetched.corequisites
             except NotFoundError:
+                fetched = None
                 requirement = None
                 coreq = None
 
@@ -406,6 +426,30 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
                     "have it.",
                     False,
                 )
+
+            # BUG-045: the catalog's (I)/(II)/(S) term marker and "even/odd years" phrasing, parsed
+            # onto the course by data/tools/build_courses_json.py. Both are None for most courses
+            # (the catalog does not say), which raises no flag either way.
+            if course.status == "planned" and fetched is not None:
+                season, year = _semester_term_and_year(semester.label)
+                if fetched.terms_offered and season is not None and season not in fetched.terms_offered:
+                    add_flag(
+                        "term_not_offered",
+                        "warning",
+                        course.course_id,
+                        f"{course.code} is usually offered in {_join_terms(fetched.terms_offered)}, but is "
+                        f"planned in {semester.label}. Confirm it is offered this term.",
+                        False,
+                    )
+                if fetched.offered_years and year is not None and (year % 2 == 0) != (fetched.offered_years == "even"):
+                    add_flag(
+                        "term_not_offered",
+                        "warning",
+                        course.course_id,
+                        f"{course.code} is offered in {fetched.offered_years} years only, but is planned in "
+                        f"{semester.label}. Confirm it is offered that year.",
+                        False,
+                    )
 
         satisfied_before |= with_equivalents({course.code for course in semester.courses})
 
@@ -508,7 +552,7 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
     # when the per-semester credit limit switches from undergraduate to graduate), or None if the
     # student isn't in a combined program or no planned course counts toward its bachelor's part.
     # Set after every group is assigned (pending_combined, below): the last semester holding a
-    # course that counts toward the bachelor's part (BUG-062).
+    # course that counts toward the bachelor's part (BUG-063).
     # KEEP IN SYNC: agent/chat_tools.py (_combined_boundary_semester, semester_credit_limits)
     # reads this boundary from counts_toward to show the chatbot each semester's limit and room.
     # If you change how counts_toward or this boundary is found, check it there too
@@ -569,6 +613,24 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
             choose_without_list = [
                 g for g in req_program.requirement_groups if g.kind == "choose_credits" and not g.courses
             ]
+
+            # BUG-061: an open (no-list) elective group used to take sorted(available) with no
+            # regard for a sibling combined-program component that can only fill its own open
+            # elective group from a narrower pool (e.g. BUG-043's graduate-only >=500 filter,
+            # below). That let an avoidable choice here (any course would do) manufacture overlap
+            # that the sibling's group had no choice but to also need, which double_counts_with
+            # then flagged (BUG-060) even though unshared courses could have filled this group
+            # instead. Only matters when a sibling program is graduate-level with an open elective
+            # group of its own; otherwise every course is equally "contested" and order is moot.
+            sibling_grad_only_elective = any(
+                sibling is not req_program
+                and sibling.degree_level in _GRADUATE_LEVELS
+                and any(g.kind == "choose_credits" and not g.courses for g in sibling.requirement_groups)
+                for sibling in requirement_programs
+            )
+
+            def contested(code: str) -> bool:
+                return sibling_grad_only_elective and (_course_number(code) or 0) >= 500
 
             for group in all_groups:
                 listed = group.courses or []
@@ -670,7 +732,10 @@ def check_plan(connection: sqlite3.Connection, plan: Plan) -> Plan:
             }
 
             for group in choose_with_list + choose_without_list:
-                candidates = group.courses if group.courses else sorted(available)
+                # BUG-061 (Midhat): an open group prefers courses no graduate sibling's open group
+                # could use. BUG-063 (Samantha): a combined bachelor's then orders by tier; the sort
+                # is stable, so the tier decides first and BUG-061's order holds within each tier.
+                candidates = group.courses if group.courses else sorted(available, key=lambda code: (contested(code), code))
                 if combined_bachelor:
                     candidates = sorted(
                         candidates, key=lambda code: _combined_fill_tier(code, plan_codes, stand_in, declared_shared)

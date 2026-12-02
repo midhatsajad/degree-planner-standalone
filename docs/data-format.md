@@ -24,6 +24,8 @@ Field names use `snake_case`. Credits are numbers (not strings), since `0.5`/`1.
 | `corequisites` | Requirement \| null | no | same shape as `prerequisites` (a flat `AND` of courses covers the common case); `null` means no corequisites |
 | `catalog_year` | string | yes | e.g. `"2026-2027"`; requirements change by year, so the same code can have one row per year |
 | `source` | object | no | `{"url": string, "page": number}`, for the spot-check task |
+| `terms_offered` | array of `"fall"`/`"spring"`/`"summer"` | no | which terms the catalog says the course is offered in, from its `(I)`/`(II)`/`(S)` marker; omit when the catalog does not say (BUG-045). `["fall", "spring", "summer"]` (the catalog's `(I, II, S)`) means explicitly offered every term, not "unknown" |
+| `offered_years` | `"even"` \| `"odd"` | no | set only when the catalog states which years ("Offered in even years"); omit for ambiguous phrasing with no stated parity ("every other year", "alternate years") since the text alone cannot say which years those are (BUG-045, `data/CONFLICT-LOG.md`) |
 
 ### Requirement expressions
 

@@ -47,7 +47,7 @@ assert EXCEPTION_TYPE in OVERRIDABLE_FLAG_TYPES
 #
 # KEEP IN SYNC: semester_credit_limits below copies the validator's limits and who counts as
 # graduate (validator.py: the "per-term credit limit" loop). Where a combined plan's graduate
-# semesters start is read from the validator's counts_toward, not copied (BUG-062). If the limits
+# semesters start is read from the validator's counts_toward, not copied (BUG-063). If the limits
 # or that rule change, change the other side too, or the room shown to the model will disagree with the validator's
 # semester_overload errors. test_chat_limits_match_the_validator in test_chat_tools.py checks
 # that they agree.
@@ -69,7 +69,7 @@ def _combined_boundary_semester(
     (the validator's combined_boundary_semester): later semesters are graduate. None when the
     student has no combined program or no planned course counts toward its bachelor's part.
     Read from the validator's own counts_toward rather than copied (see KEEP IN SYNC above): which
-    course counts toward which program is the validator's decision (BUG-062)."""
+    course counts toward which program is the validator's decision (BUG-063)."""
     year = student.catalog_year
     bachelor_ids: set[str] = set()
     for program_id in student.programs:

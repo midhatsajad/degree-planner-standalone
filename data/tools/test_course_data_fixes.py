@@ -56,7 +56,7 @@ def test_bug_048_course_substitution_form_is_listed():
     assert "url" not in form
 
 
-def test_bug_061_mngn525_needs_math455():
+def test_bug_062_mngn525_needs_math455():
     # Catalog: "Prerequisite: MNGN321, EGGN320, or equivalent courses, MATH455." The CSVs had an empty
     # prerequisites column (the text was only in the description, as "Prerequi site"), so MNGN525 had none.
     assert course("MNGN525")["prerequisites"] == {

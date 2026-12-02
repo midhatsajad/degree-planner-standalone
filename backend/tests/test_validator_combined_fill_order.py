@@ -1,4 +1,4 @@
-"""BUG-062: in a combined program, the bachelor's part fills its elective groups with undergraduate
+"""BUG-063: in a combined program, the bachelor's part fills its elective groups with undergraduate
 courses first, then the master's declared shared courses, then other graduate courses; and the
 bachelor's part ends with the last course that counts toward it, not the last course its lists name
 (validator: Midhat's part, changed by Samantha)."""

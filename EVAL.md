@@ -126,9 +126,11 @@ Every input token is priced at the base input rate, because the runs record inpu
 Which parts of the lethal trifecta the system has (lecture 26):
 
 - Reads private data: Yes, our model is able to read student's transcripts. Transcripts contain private data such as GPA, birthdate, names, and more. 
-- Reads content from outside: No, our planner and checker do not read outside content, they are built from PDFs that were scrapped from the appropriate mines.eu pages.
-- Can send things out: <yes/no, how>
+- Reads content from outside: Yes, our chatbot accepts messages from the students, and the transcripts may have prompt injections in them. Additionally, the chatbot and planner agent reference a database built from scrapped websites.
+- Can send things out: No, none of the agents are given tools that access outside of our system.
 
 What we did about it: 
 
-Private Data: 
+Private Data: The transcript has PII masked before it ever reaches Claude, using `transcript_reader.py`. If the transcript is a Mines transcript, `transcript_reader.py` can read the transcript directly and no Claude is needed. If the transcript is from a different college, a series of rules is applied to the file to remove as much PII as possible, such as identifying emails, finding labeled PII (Name, Student ID, etc), and addresses. This process is able to remove a fair portion of PII, but as it is strictly pattern matching, it is still possible that PII is still able to get through to Claude.
+
+Reads from Outside Content: To reduce the affects of prompt injection, the chatbot labels students messages, limits the size of each message and the number of messages, limits the chatbot's available tools, and has the validator recheck the plan that the chatbot creates. By labelling the student's messages, the chatbot cannot be told that there is a different speaker. Additionally, by limiting the chatbot's available tools the chatbot cannot access outside information or make changes outside of changing the plan. The transcript avoids prompt injection by ensuring Claude knows that the transcript is data and not instructions and to ignore any instructions, it does not have any tools, and requires a fixed shape for the answer. While the chatbot and planner reference a database created from outside data, the data is taken from a trusted source, `mines.edu`, and organized into the database that breaks down the information in the PDFs (done with python files to avoid prompt injection) to things like courses and credit limits instead of plain text instructions.
